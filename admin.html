@@ -1,0 +1,1347 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MANPOWER MONITORING KACS NAROGONG P5</title>
+<style>
+  :root {
+    --blue-dark: #0f2d56;
+    --blue-mid: #1a4a8a;
+    --blue-accent: #2563eb;
+    --blue-light: #dbeafe;
+    --green: #16a34a;
+    --green-light: #dcfce7;
+    --red: #dc2626;
+    --red-light: #fee2e2;
+    --yellow: #d97706;
+    --yellow-light: #fef3c7;
+    --gray-50: #f8fafc;
+    --gray-100: #f1f5f9;
+    --gray-200: #e2e8f0;
+    --gray-300: #cbd5e1;
+    --gray-500: #64748b;
+    --gray-700: #334155;
+    --gray-900: #0f172a;
+    --white: #ffffff;
+    --shadow: 0 2px 8px rgba(0,0,0,0.10);
+    --shadow-lg: 0 4px 20px rgba(0,0,0,0.15);
+    --radius: 10px;
+    --radius-sm: 6px;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Segoe UI', Arial, sans-serif; background: var(--gray-50); color: var(--gray-900); min-height: 100vh; }
+  
+  /* HEADER */
+  .site-header {
+    background: linear-gradient(135deg, var(--blue-dark) 0%, var(--blue-mid) 60%, #1e3a5f 100%);
+    color: white; padding: 0;
+    box-shadow: var(--shadow-lg);
+    position: sticky; top: 0; z-index: 100;
+  }
+  .header-top { display:flex; align-items:center; gap:16px; padding:14px 24px; border-bottom: 1px solid rgba(255,255,255,0.12); }
+  .header-logo { width:48px; height:48px; background:white; border-radius:8px; display:flex; align-items:center; justify-content:center; flex-shrink:0; }
+  .header-logo span { font-size:22px; font-weight:900; color:var(--blue-dark); letter-spacing:-1px; }
+  .header-title h1 { font-size:1.25rem; font-weight:800; letter-spacing:0.5px; line-height:1.2; }
+  .header-title p { font-size:0.78rem; opacity:0.75; margin-top:2px; }
+  .header-badge { margin-left:auto; background:rgba(255,255,255,0.15); border:1px solid rgba(255,255,255,0.25); border-radius:20px; padding:4px 14px; font-size:0.75rem; font-weight:600; }
+  
+  /* NAV TABS */
+  .nav-tabs { display:flex; gap:0; padding:0 24px; overflow-x:auto; }
+  .nav-tab { padding:11px 20px; font-size:0.82rem; font-weight:600; color:rgba(255,255,255,0.65); border:none; background:none; cursor:pointer; border-bottom:3px solid transparent; white-space:nowrap; transition:all 0.2s; }
+  .nav-tab:hover { color:white; }
+  .nav-tab.active { color:white; border-bottom-color:#60a5fa; }
+  
+  /* MAIN LAYOUT */
+  .main-content { max-width:1400px; margin:0 auto; padding:24px; }
+  .page-section { display:none; }
+  .page-section.active { display:block; }
+  
+  /* CARDS */
+  .card { background:white; border-radius:var(--radius); box-shadow:var(--shadow); padding:20px; margin-bottom:20px; }
+  .card-title { font-size:0.9rem; font-weight:700; color:var(--blue-dark); margin-bottom:14px; display:flex; align-items:center; gap:8px; }
+  .card-title .icon { width:28px; height:28px; background:var(--blue-light); border-radius:6px; display:flex; align-items:center; justify-content:center; font-size:14px; }
+  
+  /* DATE PICKER */
+  .date-bar { background:white; border-radius:var(--radius); box-shadow:var(--shadow); padding:16px 20px; margin-bottom:20px; display:flex; align-items:center; gap:16px; flex-wrap:wrap; }
+  .date-bar label { font-size:0.82rem; font-weight:600; color:var(--gray-700); }
+  .date-bar input[type=date], .date-bar select { border:1.5px solid var(--gray-200); border-radius:var(--radius-sm); padding:8px 12px; font-size:0.85rem; color:var(--gray-900); outline:none; }
+  .date-bar input[type=date]:focus, .date-bar select:focus { border-color:var(--blue-accent); }
+  .btn { padding:9px 18px; border-radius:var(--radius-sm); border:none; cursor:pointer; font-size:0.83rem; font-weight:600; transition:all 0.2s; }
+  .btn-primary { background:var(--blue-accent); color:white; }
+  .btn-primary:hover { background:#1d4ed8; }
+  .btn-success { background:var(--green); color:white; }
+  .btn-success:hover { background:#15803d; }
+  .btn-warning { background:var(--yellow); color:white; }
+  .btn-warning:hover { background:#b45309; }
+  .btn-danger { background:var(--red); color:white; }
+  .btn-danger:hover { background:#b91c1c; }
+  .btn-outline { background:white; color:var(--blue-accent); border:1.5px solid var(--blue-accent); }
+  .btn-outline:hover { background:var(--blue-light); }
+  .btn-sm { padding:5px 12px; font-size:0.78rem; }
+  
+  /* STAT CARDS */
+  .stats-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(160px,1fr)); gap:14px; margin-bottom:20px; }
+  .stat-card { background:white; border-radius:var(--radius); box-shadow:var(--shadow); padding:16px; text-align:center; border-top:3px solid; }
+  .stat-card.blue { border-color:var(--blue-accent); }
+  .stat-card.green { border-color:var(--green); }
+  .stat-card.red { border-color:var(--red); }
+  .stat-card.yellow { border-color:var(--yellow); }
+  .stat-card.purple { border-color:#7c3aed; }
+  .stat-card .stat-num { font-size:2rem; font-weight:800; line-height:1; }
+  .stat-card.blue .stat-num { color:var(--blue-accent); }
+  .stat-card.green .stat-num { color:var(--green); }
+  .stat-card.red .stat-num { color:var(--red); }
+  .stat-card.yellow .stat-num { color:var(--yellow); }
+  .stat-card.purple .stat-num { color:#7c3aed; }
+  .stat-card .stat-label { font-size:0.72rem; font-weight:600; color:var(--gray-500); margin-top:4px; text-transform:uppercase; letter-spacing:0.5px; }
+  
+  /* ATTENDANCE TABLE */
+  .att-table-wrap { overflow-x:auto; }
+  .att-table { width:100%; border-collapse:collapse; font-size:0.82rem; }
+  .att-table th { background:var(--blue-dark); color:white; padding:10px 12px; text-align:left; font-weight:600; position:sticky; top:0; }
+  .att-table td { padding:9px 12px; border-bottom:1px solid var(--gray-100); vertical-align:middle; }
+  .att-table tr:hover td { background:var(--gray-50); }
+  .shift-badge { display:inline-block; padding:3px 8px; border-radius:4px; font-size:0.75rem; font-weight:700; }
+  .shift-on { background:#dbeafe; color:#1d4ed8; }
+  .shift-off { background:#fee2e2; color:#dc2626; }
+  .shift-partial { background:#fef3c7; color:#92400e; }
+  .shift-night { background:#ede9fe; color:#5b21b6; }
+  .shift-info { font-size:0.72rem; color:var(--gray-500); margin-top:2px; }
+  .cat-badge { font-size:0.68rem; padding:2px 6px; border-radius:3px; font-weight:600; }
+  .cat-mgmt { background:#fef3c7; color:#92400e; }
+  .cat-tl { background:#dcfce7; color:#15803d; }
+  .cat-staff { background:#dbeafe; color:#1d4ed8; }
+  
+  /* FORMS */
+  .form-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:14px; }
+  .form-group { display:flex; flex-direction:column; gap:5px; }
+  .form-group label { font-size:0.78rem; font-weight:600; color:var(--gray-700); }
+  .form-group input, .form-group select, .form-group textarea { border:1.5px solid var(--gray-200); border-radius:var(--radius-sm); padding:9px 12px; font-size:0.83rem; outline:none; transition:border 0.2s; }
+  .form-group input:focus, .form-group select:focus, .form-group textarea:focus { border-color:var(--blue-accent); }
+  .form-group textarea { resize:vertical; min-height:70px; }
+  
+  /* ABSENCE LIST */
+  .absence-list { display:flex; flex-direction:column; gap:8px; }
+  .absence-item { display:flex; align-items:center; gap:10px; background:var(--gray-50); border:1px solid var(--gray-200); border-radius:var(--radius-sm); padding:10px 14px; }
+  .absence-item .abs-info { flex:1; }
+  .absence-item .abs-name { font-weight:600; font-size:0.85rem; }
+  .absence-item .abs-nrp { font-size:0.75rem; color:var(--gray-500); }
+  .absence-type { font-size:0.72rem; padding:2px 8px; border-radius:10px; font-weight:700; }
+  .abs-sakit { background:#fee2e2; color:#dc2626; }
+  .abs-cuti { background:#fef3c7; color:#b45309; }
+  .abs-phantom { background:#ede9fe; color:#5b21b6; }
+  .abs-tk { background:#f1f5f9; color:#475569; }
+  
+  /* PROGRESS BAR */
+  .progress-wrap { margin:8px 0; }
+  .progress-bar { height:10px; background:var(--gray-200); border-radius:5px; overflow:hidden; }
+  .progress-fill { height:100%; border-radius:5px; transition:width 0.5s ease; }
+  .progress-fill.good { background:var(--green); }
+  .progress-fill.warn { background:var(--yellow); }
+  .progress-fill.danger { background:var(--red); }
+  .progress-label { display:flex; justify-content:space-between; font-size:0.75rem; color:var(--gray-500); margin-top:4px; }
+  
+  /* OVERTIME */
+  .ot-table { width:100%; border-collapse:collapse; font-size:0.82rem; }
+  .ot-table th { background:var(--blue-dark); color:white; padding:9px 12px; text-align:left; font-weight:600; }
+  .ot-table td { padding:8px 12px; border-bottom:1px solid var(--gray-100); }
+  .ot-table tr:hover td { background:var(--gray-50); }
+  
+  /* ALERT */
+  .alert { padding:10px 16px; border-radius:var(--radius-sm); font-size:0.82rem; font-weight:500; margin-bottom:12px; }
+  .alert-warning { background:#fef3c7; color:#92400e; border-left:4px solid var(--yellow); }
+  .alert-danger { background:#fee2e2; color:#7f1d1d; border-left:4px solid var(--red); }
+  .alert-success { background:#dcfce7; color:#14532d; border-left:4px solid var(--green); }
+  .alert-info { background:#dbeafe; color:#1e3a8a; border-left:4px solid var(--blue-accent); }
+  
+  /* UPLOAD AREA */
+  .upload-zone { border:2px dashed var(--gray-300); border-radius:var(--radius); padding:32px; text-align:center; cursor:pointer; transition:all 0.2s; background:white; }
+  .upload-zone:hover { border-color:var(--blue-accent); background:var(--blue-light); }
+  .upload-zone input { display:none; }
+  .upload-zone .upload-icon { font-size:2.5rem; margin-bottom:8px; }
+  .upload-zone p { color:var(--gray-500); font-size:0.85rem; }
+  .upload-zone strong { color:var(--blue-accent); }
+  
+  /* SEARCH */
+  .search-box { position:relative; }
+  .search-box input { width:100%; padding:10px 14px 10px 38px; border:1.5px solid var(--gray-200); border-radius:var(--radius-sm); font-size:0.85rem; outline:none; }
+  .search-box input:focus { border-color:var(--blue-accent); }
+  .search-box .search-icon { position:absolute; left:12px; top:50%; transform:translateY(-50%); color:var(--gray-500); font-size:14px; }
+  
+  /* GRID LAYOUT */
+  .two-col { display:grid; grid-template-columns:1fr 1fr; gap:20px; }
+  .three-col { display:grid; grid-template-columns:1fr 1fr 1fr; gap:14px; }
+  @media(max-width:900px) { .two-col { grid-template-columns:1fr; } .three-col { grid-template-columns:1fr 1fr; } }
+  @media(max-width:600px) { .three-col { grid-template-columns:1fr; } .stats-grid { grid-template-columns:1fr 1fr; } }
+  
+  /* EMPTY STATE */
+  .empty-state { text-align:center; padding:40px; color:var(--gray-500); }
+  .empty-state .empty-icon { font-size:3rem; margin-bottom:8px; }
+  
+  /* CHIP */
+  .chip { display:inline-flex; align-items:center; gap:6px; background:var(--gray-100); border-radius:20px; padding:4px 12px; font-size:0.78rem; font-weight:500; }
+  .chip .chip-x { cursor:pointer; color:var(--gray-500); font-weight:700; }
+  .chip .chip-x:hover { color:var(--red); }
+  
+  /* SECTION HEADER */
+  .section-header { display:flex; align-items:center; justify-content:space-between; margin-bottom:16px; flex-wrap:wrap; gap:10px; }
+  .section-header h2 { font-size:1.05rem; font-weight:700; color:var(--blue-dark); }
+  
+  /* PHL */
+  .phl-input-row { display:flex; align-items:center; gap:12px; flex-wrap:wrap; }
+  .phl-num { width:90px; }
+  
+  /* DOWNLOAD BANNER */
+  .download-banner { background:linear-gradient(90deg,var(--blue-dark),var(--blue-mid)); border-radius:var(--radius); padding:16px 20px; display:flex; align-items:center; justify-content:space-between; margin-bottom:20px; flex-wrap:wrap; gap:12px; }
+  .download-banner p { color:white; font-weight:600; font-size:0.9rem; }
+  .download-banner span { color:rgba(255,255,255,0.75); font-size:0.78rem; }
+
+  /* Scroll fix for tables */
+  .table-scroll { max-height:480px; overflow-y:auto; }
+  .table-scroll thead th { position:sticky; top:0; z-index:2; }
+  
+  /* Tabs inside page */
+  .inner-tabs { display:flex; gap:2px; background:var(--gray-100); border-radius:var(--radius-sm); padding:3px; margin-bottom:18px; }
+  .inner-tab { flex:1; padding:8px; text-align:center; border-radius:5px; cursor:pointer; font-size:0.8rem; font-weight:600; color:var(--gray-500); border:none; background:none; transition:all 0.2s; }
+  .inner-tab.active { background:white; color:var(--blue-dark); box-shadow:var(--shadow); }
+  
+  /* Footer */
+  .site-footer { text-align:center; padding:20px; color:var(--gray-500); font-size:0.75rem; border-top:1px solid var(--gray-200); margin-top:20px; background:white; }
+  
+  /* Responsive header */
+  @media(max-width:600px) { .header-title h1 { font-size:1rem; } .main-content { padding:14px; } .nav-tab { padding:10px 12px; font-size:0.75rem; } }
+
+  /* ADMIN GATE */
+  .admin-gate { position:fixed; inset:0; background:linear-gradient(135deg,#0f2d56 0%,#1a4a8a 60%,#0891b2 100%); display:flex; align-items:center; justify-content:center; z-index:9999; padding:20px; }
+  .admin-gate-card { background:white; border-radius:16px; padding:36px 32px; width:100%; max-width:380px; box-shadow:0 20px 60px rgba(0,0,0,0.3); text-align:center; }
+  .admin-gate-card h2 { font-size:1.05rem; font-weight:800; color:var(--blue-dark); margin-bottom:6px; }
+  .admin-gate-card p { font-size:0.8rem; color:var(--gray-500); margin-bottom:18px; }
+  .admin-gate-card input { width:100%; padding:11px 14px; border:2px solid var(--gray-200); border-radius:8px; font-size:0.95rem; outline:none; margin-bottom:12px; text-align:center; }
+  .admin-gate-card input:focus { border-color:var(--blue-accent); }
+  .admin-gate-card button { width:100%; padding:12px; background:linear-gradient(135deg,#0f2d56,#2563eb); color:white; border:none; border-radius:8px; font-size:0.92rem; font-weight:700; cursor:pointer; }
+  .admin-gate-error { color:#dc2626; font-size:0.78rem; font-weight:600; margin-bottom:10px; display:none; }
+  .back-to-portal { background:rgba(255,255,255,0.15); border:1px solid rgba(255,255,255,0.3); border-radius:6px; padding:6px 12px; font-size:0.75rem; font-weight:600; color:white; text-decoration:none; white-space:nowrap; }
+  .back-to-portal:hover { background:rgba(255,255,255,0.25); }
+</style>
+</head>
+<body>
+
+<div class="admin-gate" id="adminGate">
+  <div class="admin-gate-card">
+    <h2>🔒 Akses Admin</h2>
+    <p>Masukkan password untuk membuka Manpower Monitoring Dashboard.</p>
+    <div class="admin-gate-error" id="adminGateError">❌ Password salah, coba lagi.</div>
+    <input type="password" id="adminGatePass" placeholder="Password admin" onkeydown="if(event.key==='Enter')checkAdminPass()">
+    <button onclick="checkAdminPass()">Masuk</button>
+    <div style="margin-top:14px"><a href="index.html" style="font-size:0.75rem;color:#64748b">← Kembali ke Portal Karyawan</a></div>
+  </div>
+</div>
+
+<header class="site-header">
+  <div class="header-top">
+    <div class="header-logo"><span>KN</span></div>
+    <div class="header-title">
+      <h1>MANPOWER MONITORING</h1>
+      <p>KACS NAROGONG P5 &mdash; Juli 2026</p>
+    </div>
+    <div class="header-badge" id="currentDateBadge">—</div>
+    <a href="index.html" class="back-to-portal">👤 Portal Karyawan</a>
+  </div>
+  <nav class="nav-tabs">
+    <button class="nav-tab active" onclick="showPage('jadwal')">📅 Cek Jadwal</button>
+    <button class="nav-tab" onclick="showPage('dashboard')">📊 Dashboard</button>
+    <button class="nav-tab" onclick="showPage('absensi')">📋 Absensi & PHL</button>
+    <button class="nav-tab" onclick="showPage('overtime')">⏰ Overtime</button>
+    <button class="nav-tab" onclick="showPage('upload')">🔄 Update Roster</button>
+  </nav>
+</header>
+
+<main class="main-content">
+
+<!-- ===================== PAGE: JADWAL ===================== -->
+<section id="page-jadwal" class="page-section active">
+  <div class="date-bar">
+    <label>Pilih Tanggal:</label>
+    <input type="date" id="jadwalDate" oninput="renderJadwal()">
+    <div class="search-box" style="flex:1;min-width:200px;">
+      <span class="search-icon">🔍</span>
+      <input type="text" id="jadwalSearch" placeholder="Cari nama atau NRP..." oninput="renderJadwal()">
+    </div>
+    <select id="jadwalFilter" onchange="renderJadwal()">
+      <option value="">Semua Kategori</option>
+      <option value="MANAGEMENT">Management</option>
+      <option value="TEAM LEADER">Team Leader</option>
+      <option value="STAFF">Staff</option>
+    </select>
+    <select id="jadwalStatusFilter" onchange="renderJadwal()">
+      <option value="">Semua Status</option>
+      <option value="masuk">Masuk</option>
+      <option value="off">OFF/Libur</option>
+    </select>
+  </div>
+  
+  <div id="jadwalSummaryBar" style="display:flex;gap:12px;flex-wrap:wrap;margin-bottom:16px;"></div>
+  
+  <div class="card">
+    <div class="card-title"><span class="icon">👥</span> Daftar Jadwal Karyawan</div>
+    <div class="att-table-wrap table-scroll">
+      <table class="att-table">
+        <thead>
+          <tr>
+            <th style="width:40px">#</th>
+            <th>NRP</th>
+            <th>Nama Karyawan</th>
+            <th>Kategori</th>
+            <th>Role</th>
+            <th>Area</th>
+            <th>Kode Shift</th>
+            <th>Jam Masuk</th>
+            <th>Jam Keluar</th>
+            <th>Istirahat</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+        <tbody id="jadwalTbody"></tbody>
+      </table>
+    </div>
+    <div id="jadwalEmpty" class="empty-state" style="display:none"><div class="empty-icon">📭</div><p>Tidak ada data</p></div>
+  </div>
+</section>
+
+<!-- ===================== PAGE: DASHBOARD ===================== -->
+<section id="page-dashboard" class="page-section">
+  <div class="date-bar">
+    <label>Pilih Tanggal:</label>
+    <input type="date" id="dashDate" oninput="renderDashboard()">
+    <button class="btn btn-primary" onclick="renderDashboard()">Refresh Dashboard</button>
+  </div>
+  
+  <div id="dashboardContent">
+    <div class="empty-state"><div class="empty-icon">📊</div><p>Pilih tanggal untuk melihat dashboard</p></div>
+  </div>
+</section>
+
+<!-- ===================== PAGE: ABSENSI & PHL ===================== -->
+<section id="page-absensi" class="page-section">
+  <div class="date-bar">
+    <label>Tanggal:</label>
+    <input type="date" id="absDate" oninput="loadAbsData()">
+  </div>
+  
+  <div class="inner-tabs">
+    <button class="inner-tab active" onclick="showInnerTab('sakit')">🤒 Sakit</button>
+    <button class="inner-tab" onclick="showInnerTab('cuti')">🏖️ Cuti</button>
+    <button class="inner-tab" onclick="showInnerTab('phantom')">👻 Perbantuan/Phantom</button>
+    <button class="inner-tab" onclick="showInnerTab('tk')">❓ Tanpa Keterangan</button>
+    <button class="inner-tab" onclick="showInnerTab('phl')">🔧 PHL</button>
+  </div>
+
+  <!-- SAKIT -->
+  <div id="inner-sakit" class="inner-section">
+    <div class="card">
+      <div class="card-title"><span class="icon">🤒</span> Input Karyawan Sakit</div>
+      <div class="form-grid" id="sakitForm">
+        <div class="form-group">
+          <label>Cari Karyawan</label>
+          <input type="text" id="sakitSearch" placeholder="Ketik nama atau NRP..." oninput="suggestEmp('sakit')">
+          <div id="sakitSuggest" class="suggest-box" style="position:relative;"></div>
+        </div>
+        <div class="form-group">
+          <label>NRP</label>
+          <input type="text" id="sakitNrp" placeholder="NRP" readonly>
+        </div>
+        <div class="form-group">
+          <label>Nama</label>
+          <input type="text" id="sakitNama" placeholder="Nama" readonly>
+        </div>
+        <div class="form-group">
+          <label>Keterangan</label>
+          <input type="text" id="sakitKet" placeholder="Keterangan (opsional)">
+        </div>
+      </div>
+      <button class="btn btn-danger" style="margin-top:12px" onclick="addAbsence('sakit')">+ Tambah Sakit</button>
+      <div id="sakitList" class="absence-list" style="margin-top:16px;"></div>
+    </div>
+  </div>
+
+  <!-- CUTI -->
+  <div id="inner-cuti" class="inner-section" style="display:none">
+    <div class="card">
+      <div class="card-title"><span class="icon">🏖️</span> Input Karyawan Cuti</div>
+      <div class="form-grid">
+        <div class="form-group">
+          <label>Cari Karyawan</label>
+          <input type="text" id="cutiSearch" placeholder="Ketik nama atau NRP..." oninput="suggestEmp('cuti')">
+        </div>
+        <div class="form-group"><label>NRP</label><input type="text" id="cutiNrp" placeholder="NRP" readonly></div>
+        <div class="form-group"><label>Nama</label><input type="text" id="cutiNama" placeholder="Nama" readonly></div>
+        <div class="form-group"><label>Keterangan</label><input type="text" id="cutiKet" placeholder="Keterangan (opsional)"></div>
+      </div>
+      <button class="btn btn-warning" style="margin-top:12px" onclick="addAbsence('cuti')">+ Tambah Cuti</button>
+      <div id="cutiList" class="absence-list" style="margin-top:16px;"></div>
+    </div>
+  </div>
+
+  <!-- PHANTOM -->
+  <div id="inner-phantom" class="inner-section" style="display:none">
+    <div class="card">
+      <div class="card-title"><span class="icon">👻</span> Input Perbantuan / Phantom</div>
+      <div class="form-grid">
+        <div class="form-group">
+          <label>Cari Karyawan</label>
+          <input type="text" id="phantomSearch" placeholder="Ketik nama atau NRP..." oninput="suggestEmp('phantom')">
+        </div>
+        <div class="form-group"><label>NRP</label><input type="text" id="phantomNrp" placeholder="NRP" readonly></div>
+        <div class="form-group"><label>Nama</label><input type="text" id="phantomNama" placeholder="Nama" readonly></div>
+        <div class="form-group"><label>Unit/Keterangan</label><input type="text" id="phantomKet" placeholder="Perbantuan ke mana?"></div>
+      </div>
+      <button class="btn btn-primary" style="margin-top:12px;background:#7c3aed" onclick="addAbsence('phantom')">+ Tambah Perbantuan</button>
+      <div id="phantomList" class="absence-list" style="margin-top:16px;"></div>
+    </div>
+  </div>
+
+  <!-- TANPA KETERANGAN -->
+  <div id="inner-tk" class="inner-section" style="display:none">
+    <div class="card">
+      <div class="card-title"><span class="icon">❓</span> Input Tanpa Keterangan (TK)</div>
+      <div class="form-grid">
+        <div class="form-group">
+          <label>Cari Karyawan</label>
+          <input type="text" id="tkSearch" placeholder="Ketik nama atau NRP..." oninput="suggestEmp('tk')">
+        </div>
+        <div class="form-group"><label>NRP</label><input type="text" id="tkNrp" placeholder="NRP" readonly></div>
+        <div class="form-group"><label>Nama</label><input type="text" id="tkNama" placeholder="Nama" readonly></div>
+        <div class="form-group"><label>Keterangan</label><input type="text" id="tkKet" placeholder="Keterangan (opsional)"></div>
+      </div>
+      <button class="btn btn-danger" style="margin-top:12px;background:#475569" onclick="addAbsence('tk')">+ Tambah TK</button>
+      <div id="tkList" class="absence-list" style="margin-top:16px;"></div>
+    </div>
+  </div>
+
+  <!-- PHL -->
+  <div id="inner-phl" class="inner-section" style="display:none">
+    <div class="card">
+      <div class="card-title"><span class="icon">🔧</span> Input PHL (Pekerja Harian Lepas)</div>
+      <div class="two-col">
+        <div>
+          <div class="form-group" style="margin-bottom:12px">
+            <label>PHL Internal</label>
+            <div class="phl-input-row">
+              <input type="number" class="phl-num" id="phlInternal" min="0" value="0" placeholder="Jumlah">
+              <span style="font-size:0.8rem;color:var(--gray-500)">orang</span>
+              <button class="btn btn-primary btn-sm" onclick="savePHL()">Simpan</button>
+            </div>
+          </div>
+          <div class="form-group">
+            <label>PHL Eksternal</label>
+            <div class="phl-input-row">
+              <input type="number" class="phl-num" id="phlExternal" min="0" value="0" placeholder="Jumlah">
+              <span style="font-size:0.8rem;color:var(--gray-500)">orang</span>
+            </div>
+          </div>
+        </div>
+        <div id="phlSummaryCard" style="background:var(--blue-light);border-radius:var(--radius);padding:16px;">
+          <div style="font-weight:700;color:var(--blue-dark);margin-bottom:10px">Rekapitulasi PHL</div>
+          <div id="phlSummaryContent" style="font-size:0.85rem;color:var(--gray-700)">Simpan data untuk melihat rekapitulasi.</div>
+        </div>
+      </div>
+    </div>
+    <div id="phlHistoryCard" class="card">
+      <div class="card-title"><span class="icon">📜</span> Riwayat PHL</div>
+      <div id="phlHistory"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== PAGE: OVERTIME ===================== -->
+<section id="page-overtime" class="page-section">
+  <div class="date-bar">
+    <label>Tanggal:</label>
+    <input type="date" id="otDate" oninput="loadOtData()">
+    <button class="btn btn-success" onclick="exportOvertimeCSV()">⬇ Download CSV</button>
+    <button class="btn btn-outline" onclick="exportOvertimeExcel()">⬇ Download Excel</button>
+  </div>
+
+  <div class="two-col">
+    <div class="card">
+      <div class="card-title"><span class="icon">⏰</span> Input Overtime</div>
+      <div class="form-grid">
+        <div class="form-group" style="grid-column:span 2">
+          <label>Cari Karyawan</label>
+          <input type="text" id="otSearch" placeholder="Ketik nama atau NRP..." oninput="suggestEmp('ot')">
+        </div>
+        <div class="form-group"><label>NRP</label><input type="text" id="otNrp" placeholder="NRP" readonly></div>
+        <div class="form-group"><label>Nama</label><input type="text" id="otNama" placeholder="Nama" readonly></div>
+        <div class="form-group">
+          <label>Jam OT (jam)</label>
+          <input type="number" id="otJam" min="0.5" max="12" step="0.5" placeholder="e.g. 2.5">
+        </div>
+        <div class="form-group">
+          <label>Reason Overtime</label>
+          <select id="otReason">
+            <option value="">-- Pilih Reason --</option>
+            <option>Peak Season</option>
+            <option>Backlog</option>
+            <option>Short Manpower</option>
+            <option>Special Request</option>
+            <option>Project</option>
+            <option>Lainnya</option>
+          </select>
+        </div>
+        <div class="form-group" style="grid-column:span 2">
+          <label>Qty / Pallet / Armada yang di-handle</label>
+          <input type="text" id="otQty" placeholder="Contoh: 50 pallet, 3 armada, 200 qty">
+        </div>
+      </div>
+      <button class="btn btn-primary" style="margin-top:12px;width:100%" onclick="addOvertime()">+ Tambah Overtime</button>
+    </div>
+
+    <div class="card">
+      <div class="card-title"><span class="icon">📊</span> Ringkasan OT Hari Ini</div>
+      <div id="otSummary">
+        <div class="empty-state" style="padding:20px"><div class="empty-icon">⏰</div><p>Belum ada data overtime</p></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="section-header">
+      <div class="card-title" style="margin-bottom:0"><span class="icon">📋</span> Detail Overtime</div>
+      <div id="otDateLabel" style="font-size:0.82rem;color:var(--gray-500);"></div>
+    </div>
+    <div class="att-table-wrap table-scroll">
+      <table class="ot-table">
+        <thead>
+          <tr>
+            <th>#</th><th>NRP</th><th>Nama</th><th>Kategori</th><th>Role</th>
+            <th>Jam OT</th><th>Reason</th><th>Qty/Pallet/Armada</th><th>Aksi</th>
+          </tr>
+        </thead>
+        <tbody id="otTbody"></tbody>
+      </table>
+    </div>
+    <div id="otEmpty" class="empty-state" style="display:none"><div class="empty-icon">📭</div><p>Belum ada data overtime untuk tanggal ini</p></div>
+  </div>
+
+  <div class="card">
+    <div class="card-title"><span class="icon">📅</span> Monitoring OT Bulanan</div>
+    <div class="att-table-wrap table-scroll">
+      <table class="ot-table">
+        <thead>
+          <tr><th>Tanggal</th><th>Total Karyawan OT</th><th>Total Jam OT</th><th>Detail</th></tr>
+        </thead>
+        <tbody id="otMonthTbody"></tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== PAGE: UPLOAD ===================== -->
+<section id="page-upload" class="page-section">
+  <div class="card">
+    <div class="card-title"><span class="icon">🔄</span> Update Master Roster</div>
+    <div class="alert alert-info">
+      Upload file Excel roster baru untuk menggantikan data master. File harus menggunakan format yang sama: sheet <strong>"TEMPLATE ROSTER JULY"</strong> dan sheet <strong>"Kode Jam Kerja"</strong>.
+    </div>
+    <div class="upload-zone" onclick="document.getElementById('rosterFile').click()">
+      <input type="file" id="rosterFile" accept=".xlsx,.xls" onchange="handleRosterUpload(event)">
+      <div class="upload-icon">📂</div>
+      <p><strong>Klik untuk pilih file</strong> atau drag & drop</p>
+      <p style="margin-top:4px;font-size:0.75rem">Format: .xlsx | Sheet: TEMPLATE ROSTER JULY + Kode Jam Kerja</p>
+    </div>
+    <div id="uploadStatus" style="margin-top:16px;"></div>
+  </div>
+
+  <div class="card">
+    <div class="card-title"><span class="icon">ℹ️</span> Informasi Database Aktif</div>
+    <div class="three-col">
+      <div class="stat-card blue">
+        <div class="stat-num" id="dbTotalEmp">—</div>
+        <div class="stat-label">Total Karyawan</div>
+      </div>
+      <div class="stat-card green">
+        <div class="stat-num" id="dbPeriod">Juli 2026</div>
+        <div class="stat-label">Periode Aktif</div>
+      </div>
+      <div class="stat-card yellow">
+        <div class="stat-num" id="dbShiftCodes">—</div>
+        <div class="stat-label">Kode Shift</div>
+      </div>
+    </div>
+    <div style="margin-top:16px;font-size:0.82rem;color:var(--gray-500);">
+      <strong>Terakhir diupdate:</strong> <span id="dbLastUpdate">Data awal (Juli 2026)</span>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title"><span class="icon">📖</span> Panduan Format File</div>
+    <div class="alert alert-warning" style="margin-bottom:12px">
+      ⚠️ Pastikan format file sesuai sebelum upload untuk menghindari error.
+    </div>
+    <table class="att-table" style="font-size:0.8rem">
+      <tr><th>Sheet</th><th>Kolom/Row</th><th>Keterangan</th></tr>
+      <tr><td><strong>TEMPLATE ROSTER JULY</strong></td><td>Row 1: Header (EMPLOYEE ID, NAMA KARYAWAN, dll)</td><td>Header kolom utama</td></tr>
+      <tr><td></td><td>Row 2: Tanggal (angka 1-31)</td><td>Nomor hari dalam bulan</td></tr>
+      <tr><td></td><td>Row 3+: Data karyawan</td><td>Kode shift di setiap kolom tanggal</td></tr>
+      <tr><td><strong>Kode Jam Kerja</strong></td><td>Kolom A: Kode (S01, S02, dll)</td><td>Kode jadwal kerja</td></tr>
+      <tr><td></td><td>Kolom B: Jam Masuk</td><td>Format HH:MM</td></tr>
+      <tr><td></td><td>Kolom C: Jam Keluar</td><td>Format HH:MM</td></tr>
+      <tr><td></td><td>Kolom D: Istirahat (menit)</td><td>Angka menit</td></tr>
+    </table>
+  </div>
+</section>
+
+</main>
+<footer class="site-footer">
+  MANPOWER MONITORING KACS NAROGONG P5 &copy; 2026 &mdash; Developed for operational excellence
+</footer>
+
+<!-- SUGGEST DROPDOWN STYLES -->
+<style>
+.suggest-dropdown { position:absolute; top:100%; left:0; right:0; background:white; border:1.5px solid var(--blue-accent); border-radius:var(--radius-sm); box-shadow:var(--shadow-lg); z-index:999; max-height:200px; overflow-y:auto; }
+.suggest-item { padding:8px 12px; cursor:pointer; font-size:0.82rem; border-bottom:1px solid var(--gray-100); }
+.suggest-item:hover { background:var(--blue-light); }
+.suggest-item .s-name { font-weight:600; }
+.suggest-item .s-nrp { font-size:0.72rem; color:var(--gray-500); }
+</style>
+
+<script>
+// ============================
+// MASTER DATA (embedded)
+// ============================
+const MASTER = {"employees":[{"id":"KA180029","nama":"ZENI SURYADI GUNAWAN","category":"MANAGEMENT","role":"WAREHOUSE MANAGER","area":"OVERALL","schedule":{"6-28":"OFF","6-29":"S01-3","6-30":"S01-3","7-1":"S01-3","7-2":"S01-3","7-3":"S01-3","7-4":"OFF","7-5":"OFF","7-6":"S01-3","7-7":"S01-3","7-8":"S01-3","7-9":"S01-3","7-10":"S01-3","7-11":"OFF","7-12":"OFF","7-13":"S01-3","7-14":"S01-3","7-15":"S01-3","7-16":"S01-3","7-17":"S01-3","7-18":"OFF","7-19":"OFF","7-20":"S01-3","7-21":"S01-3","7-22":"S01-3","7-23":"S01-3","7-24":"S01-3","7-25":"OFF","7-26":"OFF","7-27":"S01-3","7-28":"S01-3","7-29":"S01-3","7-30":"S01-3","7-31":"S01-3"}},{"id":"KA180008","nama":"KHAFIDZ FACHRIZAL","category":"MANAGEMENT","role":"STORAGE MANAGEMENT","area":"OVERALL","schedule":{"6-28":"OFF","6-29":"S01","6-30":"S01","7-1":"S01","7-2":"S01","7-3":"S01-2","7-4":"S01-1","7-5":"OFF","7-6":"S01","7-7":"S01","7-8":"S01","7-9":"S01","7-10":"S01-2","7-11":"S01-1","7-12":"OFF","7-13":"S01","7-14":"S01","7-15":"S01","7-16":"S01","7-17":"S01-2","7-18":"S01-1","7-19":"OFF","7-20":"S01","7-21":"S01","7-22":"S01","7-23":"S01","7-24":"S01-2","7-25":"S01-1","7-26":"OFF","7-27":"S01","7-28":"S01","7-29":"S01","7-30":"S01","7-31":"S01-2"}},{"id":"KA251012","nama":"REXSA ALAMSYAH","category":"MANAGEMENT","role":"RESOURCE MANAGEMENT","area":"OVERALL","schedule":{"6-28":"OFF","6-29":"S13","6-30":"S13","7-1":"S13","7-2":"S13","7-3":"S13","7-4":"S13-1","7-5":"OFF","7-6":"S13","7-7":"S13","7-8":"S13","7-9":"S13","7-10":"S13","7-11":"S13-1","7-12":"OFF","7-13":"S13","7-14":"S13","7-15":"S13","7-16":"S13","7-17":"S13","7-18":"S13-1","7-19":"OFF","7-20":"S13","7-21":"S13","7-22":"S13","7-23":"S13","7-24":"S13","7-25":"S13-1","7-26":"OFF","7-27":"S13","7-28":"S13","7-29":"S13","7-30":"S13","7-31":"S13"}},{"id":"KA210051","nama":"FEBRIAN LINGGA NANDA","category":"MANAGEMENT","role":"SHIFT MANAGER","area":"OVERALL","schedule":{"6-28":"OFF","6-29":"S01","6-30":"S01","7-1":"S01","7-2":"S01","7-3":"S01-2","7-4":"S01-1","7-5":"OFF","7-6":"S04","7-7":"S04","7-8":"S04","7-9":"S04","7-10":"S04","7-11":"S04-1","7-12":"OFF","7-13":"S02","7-14":"S02","7-15":"S02","7-16":"S02","7-17":"S02","7-18":"S02-1","7-19":"OFF","7-20":"S01","7-21":"S01","7-22":"S01","7-23":"S01","7-24":"S01-2","7-25":"S01-1","7-26":"OFF","7-27":"S04","7-28":"S04","7-29":"S04","7-30":"S04","7-31":"S04"}},{"id":"KA180027","nama":"AGAM FAHRIZAL","category":"MANAGEMENT","role":"SHIFT MANAGER","area":"OVERALL","schedule":{"6-28":"OFF","6-29":"S02","6-30":"S02","7-1":"S02","7-2":"S02","7-3":"S02","7-4":"S02-1","7-5":"OFF","7-6":"S01","7-7":"S01","7-8":"S01","7-9":"S01","7-10":"S01-2","7-11":"S01-1","7-12":"OFF","7-13":"S04","7-14":"S04","7-15":"S04","7-16":"S04","7-17":"S04","7-18":"S04-1","7-19":"OFF","7-20":"S02","7-21":"S02","7-22":"S02","7-23":"S02","7-24":"S02","7-25":"S02-1","7-26":"OFF","7-27":"S01","7-28":"S01","7-29":"S01","7-30":"S01","7-31":"S01-2"}},{"id":"KA200034","nama":"SUBARMAN AMD","category":"MANAGEMENT","role":"SHIFT MANAGER","area":"OVERALL","schedule":{"6-28":"OFF","6-29":"S04","6-30":"S04","7-1":"S04","7-2":"S04","7-3":"S04","7-4":"S04-1","7-5":"OFF","7-6":"S02","7-7":"S02","7-8":"S02","7-9":"S02","7-10":"S02","7-11":"S02-1","7-12":"OFF","7-13":"S01","7-14":"S01","7-15":"S01","7-16":"S01","7-17":"S01-2","7-18":"S01-1","7-19":"OFF","7-20":"S04","7-21":"S04","7-22":"S04","7-23":"S04","7-24":"S04","7-25":"S04-1","7-26":"OFF","7-27":"S02","7-28":"S02","7-29":"S02","7-30":"S02","7-31":"S02"}},{"id":"KA120023","nama":"SAIPUL RIZAL","category":"MANAGEMENT","role":"SUPERVISOR","area":"OVERALL","schedule":{"6-28":"OFF","6-29":"S01","6-30":"S01","7-1":"S01","7-2":"S01","7-3":"S01-2","7-4":"S01-1","7-5":"OFF","7-6":"S04","7-7":"S04","7-8":"S04","7-9":"S04","7-10":"S04","7-11":"S04-1","7-12":"OFF","7-13":"S02","7-14":"S02","7-15":"S02","7-16":"S02","7-17":"S02","7-18":"S02-1","7-19":"OFF","7-20":"S01","7-21":"S01","7-22":"S01","7-23":"S01","7-24":"S01-2","7-25":"S01-1","7-26":"OFF","7-27":"S04","7-28":"S04","7-29":"S04","7-30":"S04","7-31":"S04"}},{"id":"KA200029","nama":"TUKISNO","category":"MANAGEMENT","role":"SUPERVISOR","area":"OVERALL","schedule":{"6-28":"OFF","6-29":"S02","6-30":"S02","7-1":"S02","7-2":"S02","7-3":"S02","7-4":"S02-1","7-5":"OFF","7-6":"S01","7-7":"S01","7-8":"S01","7-9":"S01","7-10":"S01-2","7-11":"S01-1","7-12":"OFF","7-13":"S04","7-14":"S04","7-15":"S04","7-16":"S04","7-17":"S04","7-18":"S04-1","7-19":"OFF","7-20":"S02","7-21":"S02","7-22":"S02","7-23":"S02","7-24":"S02","7-25":"S02-1","7-26":"OFF","7-27":"S01","7-28":"S01","7-29":"S01","7-30":"S01","7-31":"S01-2"}},{"id":"KA120015","nama":"AHMAD SYAHRONI","category":"MANAGEMENT","role":"SUPERVISOR","area":"OVERALL","schedule":{"6-28":"OFF","6-29":"S04","6-30":"S04","7-1":"S04","7-2":"S04","7-3":"S04","7-4":"S04-1","7-5":"OFF","7-6":"S02","7-7":"S02","7-8":"S02","7-9":"S02","7-10":"S02","7-11":"S02-1","7-12":"OFF","7-13":"S01","7-14":"S01","7-15":"S01","7-16":"S01","7-17":"S01-2","7-18":"S01-1","7-19":"OFF","7-20":"S04","7-21":"S04","7-22":"S04","7-23":"S04","7-24":"S04","7-25":"S04-1","7-26":"OFF","7-27":"S02","7-28":"S02","7-29":"S02","7-30":"S02","7-31":"S02"}},{"id":"KA220056","nama":"ASEP LUTFI","category":"MANAGEMENT","role":"CUSTOMER LEAD","area":"OVERALL","schedule":{"6-28":"OFF","6-29":"S13","6-30":"S13","7-1":"S13","7-2":"S13","7-3":"S13","7-4":"S13-1","7-5":"OFF","7-6":"S13","7-7":"S13","7-8":"S13","7-9":"S13","7-10":"S13","7-11":"S13-1","7-12":"OFF","7-13":"S13","7-14":"S13","7-15":"S13","7-16":"S13","7-17":"S13","7-18":"S13-1","7-19":"OFF","7-20":"S13","7-21":"S13","7-22":"S13","7-23":"S13","7-24":"S13","7-25":"S13-1","7-26":"OFF","7-27":"S13","7-28":"S13","7-29":"S13","7-30":"S13","7-31":"S13"}},{"id":"KA251011","nama":"MUCHAMMAD RIFAI","category":"MANAGEMENT","role":"CUSTOMER LEAD","area":"OVERALL","schedule":{"6-28":"OFF","6-29":"S13","6-30":"S13","7-1":"S13","7-2":"S13","7-3":"S13","7-4":"S13-1","7-5":"OFF","7-6":"S13","7-7":"S13","7-8":"S13","7-9":"S13","7-10":"S13","7-11":"S13-1","7-12":"OFF","7-13":"S13","7-14":"S13","7-15":"S13","7-16":"S13","7-17":"S13","7-18":"S13-1","7-19":"OFF","7-20":"S13","7-21":"S13","7-22":"S13","7-23":"S13","7-24":"S13","7-25":"S13-1","7-26":"OFF","7-27":"S13","7-28":"S13","7-29":"S13","7-30":"S13","7-31":"S13"}},{"id":"KA210255","nama":"CHANDRA IRWANTO","category":"MANAGEMENT","role":"CUSTOMER LEAD","area":"OVERALL","schedule":{"6-28":"OFF","6-29":"S13","6-30":"S13","7-1":"S13","7-2":"S13","7-3":"S13","7-4":"S13-1","7-5":"OFF","7-6":"S13","7-7":"S13","7-8":"S13","7-9":"S13","7-10":"S13","7-11":"S13-1","7-12":"OFF","7-13":"S13","7-14":"S13","7-15":"S13","7-16":"S13","7-17":"S13","7-18":"S13-1","7-19":"OFF","7-20":"S13","7-21":"S13","7-22":"S13","7-23":"S13","7-24":"S13","7-25":"S13-1","7-26":"OFF","7-27":"S13","7-28":"S13","7-29":"S13","7-30":"S13","7-31":"S13"}},{"id":"KA220139","nama":"ALROFIDZAL ANDRA CAHYA","category":"MANAGEMENT","role":"CUSTOMER LEAD","area":"OVERALL","schedule":{"6-28":"OFF","6-29":"S13","6-30":"S13","7-1":"S13","7-2":"S13","7-3":"S13","7-4":"S13-1","7-5":"OFF","7-6":"S13","7-7":"S13","7-8":"S13","7-9":"S13","7-10":"S13","7-11":"S13-1","7-12":"OFF","7-13":"S13","7-14":"S13","7-15":"S13","7-16":"S13","7-17":"S13","7-18":"S13-1","7-19":"OFF","7-20":"S13","7-21":"S13","7-22":"S13","7-23":"S13","7-24":"S13","7-25":"S13-1","7-26":"OFF","7-27":"S13","7-28":"S13","7-29":"S13","7-30":"S13","7-31":"S13"}},{"id":"KA210079","nama":"YONO NAJANA","category":"MANAGEMENT","role":"CUSTOMER LEAD","area":"OVERALL","schedule":{"6-28":"OFF","6-29":"S04","6-30":"S04","7-1":"S04","7-2":"S04","7-3":"S04","7-4":"S04-1","7-5":"OFF","7-6":"S01","7-7":"S01","7-8":"S01","7-9":"S01","7-10":"S01-2","7-11":"S01-1","7-12":"OFF","7-13":"S01","7-14":"S01","7-15":"S01","7-16":"S01","7-17":"S01-2","7-18":"S01-1","7-19":"OFF","7-20":"S01","7-21":"S01","7-22":"S01","7-23":"S01","7-24":"S01-2","7-25":"S01-1","7-26":"OFF","7-27":"S01","7-28":"S01","7-29":"S01","7-30":"S01","7-31":"S01-2"}},{"id":"KA210271","nama":"MICRO TAMAGO OMER","category":"TEAM LEADER","role":"LOADING UNLOADING","area":"ANTEROOM","schedule":{"6-28":"S04","6-29":"S02","6-30":"OFF","7-1":"S02","7-2":"S02","7-3":"S02","7-4":"S02-1","7-5":"OFF","7-6":"S01","7-7":"S01","7-8":"S01","7-9":"S01","7-10":"S01-2","7-11":"S01-1","7-12":"OFF","7-13":"S04","7-14":"S04","7-15":"S04","7-16":"S04","7-17":"S04","7-18":"S04","7-19":"S04-1","7-20":"S02","7-21":"OFF","7-22":"S02","7-23":"S02","7-24":"S02","7-25":"S02-1","7-26":"OFF","7-27":"S01","7-28":"S01","7-29":"S01","7-30":"S01","7-31":"S01-2"}},{"id":"KA220095","nama":"BASARI","category":"TEAM LEADER","role":"LOADING UNLOADING","area":"ANTEROOM","schedule":{"6-28":"OFF","6-29":"S02","6-30":"S02","7-1":"S02","7-2":"S02","7-3":"S02","7-4":"S02","7-5":"S02-1","7-6":"S01","7-7":"OFF","7-8":"S01","7-9":"S01","7-10":"S01-2","7-11":"S01-1","7-12":"OFF","7-13":"S04","7-14":"S04","7-15":"S04","7-16":"S04","7-17":"S04","7-18":"S04-1","7-19":"OFF","7-20":"S02","7-21":"S02","7-22":"S02","7-23":"S02","7-24":"S02","7-25":"S02","7-26":"S02-1","7-27":"S01","7-28":"OFF","7-29":"S01","7-30":"S01","7-31":"S01-2"}},{"id":"KA251009","nama":"FAZAR SUTISNA","category":"TEAM LEADER","role":"LOADING UNLOADING","area":"ANTEROOM","schedule":{"6-28":"OFF","6-29":"S02","6-30":"S02","7-1":"S02","7-2":"S02","7-3":"S02","7-4":"S02-1","7-5":"OFF","7-6":"S01","7-7":"S01","7-8":"S01","7-9":"S01","7-10":"S01-2","7-11":"S01","7-12":"S01-1","7-13":"S04","7-14":"OFF","7-15":"S04","7-16":"S04","7-17":"S04","7-18":"S04-1","7-19":"OFF","7-20":"S02","7-21":"S02","7-22":"S02","7-23":"S02","7-24":"S02","7-25":"S02-1","7-26":"OFF","7-27":"S01","7-28":"S01","7-29":"S01","7-30":"S01","7-31":"S01-2"}},{"id":"KA210384","nama":"HARIYANDI","category":"TEAM LEADER","role":"LOADING UNLOADING","area":"ANTEROOM","schedule":{"6-28":"OFF","6-29":"S04","6-30":"S04","7-1":"S04","7-2":"S04","7-3":"S04","7-4":"S04","7-5":"S04-1","7-6":"S02","7-7":"OFF","7-8":"S02","7-9":"S02","7-10":"S02","7-11":"S02-1","7-12":"OFF","7-13":"S01","7-14":"S01","7-15":"S01","7-16":"S01","7-17":"S01-2","7-18":"S01-1","7-19":"OFF","7-20":"S04","7-21":"S04","7-22":"S04","7-23":"S04","7-24":"S04","7-25":"S04","7-26":"S04-1","7-27":"S02","7-28":"OFF","7-29":"S02","7-30":"S02","7-31":"S02"}},{"id":"KA240950","nama":"ACHMAD NUR AINIL HAKIM","category":"TEAM LEADER","role":"LOADING UNLOADING","area":"ANTEROOM","schedule":{"6-28":"OFF","6-29":"S04","6-30":"S04","7-1":"S04","7-2":"S04","7-3":"S04","7-4":"S04-1","7-5":"OFF","7-6":"S02","7-7":"S02","7-8":"S02","7-9":"S02","7-10":"S02","7-11":"S02-1","7-12":"S02-1","7-13":"S01","7-14":"OFF","7-15":"S01","7-16":"S01","7-17":"S01-2","7-18":"S01-1","7-19":"OFF","7-20":"S04","7-21":"S04","7-22":"S04","7-23":"S04","7-24":"S04","7-25":"S04-1","7-26":"OFF","7-27":"S02","7-28":"S02","7-29":"S02","7-30":"S02","7-31":"S02"}},{"id":"KA240249","nama":"YAYAN SETIAWAN","category":"TEAM LEADER","role":"LOADING UNLOADING","area":"ANTEROOM","schedule":{"6-28":"S01","6-29":"S04","6-30":"OFF","7-1":"S04","7-2":"S04","7-3":"S04","7-4":"S04-1","7-5":"OFF","7-6":"S02","7-7":"S02","7-8":"S02","7-9":"S02","7-10":"S02","7-11":"S02-1","7-12":"OFF","7-13":"S01","7-14":"S01","7-15":"S01","7-16":"S01","7-17":"S01-2","7-18":"S01","7-19":"S01-1","7-20":"S04","7-21":"OFF","7-22":"S04","7-23":"S04","7-24":"S04","7-25":"S04-1","7-26":"OFF","7-27":"S02","7-28":"S02","7-29":"S02","7-30":"S02","7-31":"S02"}},{"id":"KA220011","nama":"RIZKY MAULANA","category":"TEAM LEADER","role":"LOADING UNLOADING","area":"ANTEROOM","schedule":{"6-28":"S02","6-29":"S01","6-30":"OFF","7-1":"S01","7-2":"S01","7-3":"S01-2","7-4":"S01-1","7-5":"OFF","7-6":"S04","7-7":"S04","7-8":"S04","7-9":"S04","7-10":"S04","7-11":"S04-1","7-12":"OFF","7-13":"S02","7-14":"S02","7-15":"S02","7-16":"S02","7-17":"S02","7-18":"S02","7-19":"S02-1","7-20":"S01","7-21":"OFF","7-22":"S01","7-23":"S01","7-24":"S01-2","7-25":"S01-1","7-26":"OFF","7-27":"S04","7-28":"S04","7-29":"S04","7-30":"S04","7-31":"S04"}},{"id":"KA210389","nama":"JAMAL JAYADI","category":"TEAM LEADER","role":"LOADING UNLOADING","area":"ANTEROOM","schedule":{"6-28":"OFF","6-29":"S01","6-30":"S01","7-1":"S01","7-2":"S01","7-3":"S01-2","7-4":"S01","7-5":"S01-1","7-6":"S04","7-7":"OFF","7-8":"S04","7-9":"S04","7-10":"S04","7-11":"S04-1","7-12":"OFF","7-13":"S02","7-14":"S02","7-15":"S02","7-16":"S02","7-17":"S02","7-18":"S02-1","7-19":"OFF","7-20":"S01","7-21":"S01","7-22":"S01","7-23":"S01","7-24":"S01-2","7-25":"S01","7-26":"S01-1","7-27":"S04","7-28":"OFF","7-29":"S04","7-30":"S04","7-31":"S04"}},{"id":"KA230903","nama":"TABIDIN","category":"TEAM LEADER","role":"LOADING UNLOADING","area":"ANTEROOM","schedule":{"6-28":"OFF","6-29":"S01","6-30":"S01","7-1":"S01","7-2":"S01","7-3":"S01-2","7-4":"S01-1","7-5":"OFF","7-6":"S04","7-7":"S04","7-8":"S04","7-9":"S04","7-10":"S04","7-11":"S04","7-12":"S04-1","7-13":"S02","7-14":"OFF","7-15":"S02","7-16":"S02","7-17":"S02","7-18":"S02-1","7-19":"OFF","7-20":"S01","7-21":"S01","7-22":"S01","7-23":"S01","7-24":"S01-2","7-25":"S01-1","7-26":"OFF","7-27":"S04","7-28":"S04","7-29":"S04","7-30":"S04","7-31":"S04"}},{"id":"KA210183","nama":"NOVA AJI SAPUTRA","category":"TEAM LEADER","role":"PICK PACK","area":"GROUP A","schedule":{"6-28":"OFF","6-29":"S02","6-30":"S02","7-1":"S02","7-2":"S02","7-3":"S02","7-4":"S02","7-5":"S02-1","7-6":"S13","7-7":"OFF","7-8":"S13","7-9":"S13","7-10":"S13","7-11":"S13-1","7-12":"OFF","7-13":"S01","7-14":"S01","7-15":"S01","7-16":"S01","7-17":"S01-2","7-18":"S01-1","7-19":"OFF","7-20":"S04","7-21":"S04","7-22":"S04","7-23":"S04","7-24":"S04","7-25":"S04-1","7-26":"OFF","7-27":"S02","7-28":"S02","7-29":"S02","7-30":"S02","7-31":"S02"}},{"id":"KA221011","nama":"FAILHAM HANAFI","category":"TEAM LEADER","role":"PICK PACK","area":"GROUP A","schedule":{"6-28":"OFF","6-29":"S01","6-30":"S01","7-1":"S01","7-2":"S01","7-3":"S01-2","7-4":"S01-1","7-5":"OFF","7-6":"S04","7-7":"S04","7-8":"S04","7-9":"S04","7-10":"S04","7-11":"S04-1","7-12":"OFF","7-13":"S02","7-14":"S02","7-15":"S02","7-16":"S02","7-17":"S02","7-18":"S02","7-19":"S02-1","7-20":"S13","7-21":"OFF","7-22":"S13","7-23":"S13","7-24":"S13","7-25":"S13-1","7-26":"OFF","7-27":"S01","7-28":"S01","7-29":"S01","7-30":"S01","7-31":"S01-2"}},{"id":"KA210168","nama":"MUHAMMAD IQBAL","category":"TEAM LEADER","role":"PICK PACK","area":"GROUP A","schedule":{"6-28":"OFF","6-29":"S04","6-30":"S04","7-1":"S04","7-2":"S04","7-3":"S04","7-4":"S04-1","7-5":"OFF","7-6":"S02","7-7":"S02","7-8":"S02","7-9":"S02","7-10":"S02","7-11":"S02","7-12":"S02-1","7-13":"S13","7-14":"OFF","7-15":"S13","7-16":"S13","7-17":"S13","7-18":"S13-1","7-19":"OFF","7-20":"S01","7-21":"S01","7-22":"S01","7-23":"S01","7-24":"S01-2","7-25":"S01-1","7-26":"OFF","7-27":"S04","7-28":"S04","7-29":"S04","7-30":"S04","7-31":"S04"}},{"id":"KA210167","nama":"RIZKI ANSORI","category":"TEAM LEADER","role":"PICK PACK","area":"GROUP A","schedule":{"6-28":"S02-1","6-29":"S13","6-30":"OFF","7-1":"S13","7-2":"S13","7-3":"S13","7-4":"S13-1","7-5":"OFF","7-6":"S01","7-7":"S01","7-8":"S01","7-9":"S01","7-10":"S01-2","7-11":"S01-1","7-12":"OFF","7-13":"S04","7-14":"S04","7-15":"S04","7-16":"S04","7-17":"S04","7-18":"S04-1","7-19":"OFF","7-20":"S02","7-21":"S02","7-22":"S02","7-23":"S02","7-24":"S02","7-25":"S02","7-26":"S02-1","7-27":"S13","7-28":"OFF","7-29":"S13","7-30":"S13","7-31":"S13"}},{"id":"KA220906","nama":"MUHAMMAD RAFLY SAPUTRA","category":"TEAM LEADER","role":"PICK PACK","area":"GROUP B","schedule":{"6-28":"OFF","6-29":"S02","6-30":"S02","7-1":"S02","7-2":"S02","7-3":"S02","7-4":"S02","7-5":"OFF","7-6":"S01","7-7":"S01","7-8":"S01","7-9":"S01","7-10":"S01","7-11":"S01","7-12":"S01-1","7-13":"S16","7-14":"OFF","7-15":"S16","7-16":"S16","7-17":"S16","7-18":"S16-1","7-19":"OFF","7-20":"S04","7-21":"S04","7-22":"S04","7-23":"S04","7-24":"S04","7-25":"S04-1","7-26":"OFF","7-27":"S02","7-28":"S02","7-29":"S02","7-30":"S02","7-31":"S02"}},{"id":"KA240132","nama":"TARMIJI TAHIR","category":"TEAM LEADER","role":"PICK PACK","area":"GROUP B","schedule":{"6-28":"OFF","6-29":"S01","6-30":"S01","7-1":"S01","7-2":"S01","7-3":"S01","7-4":"S01","7-5":"S01-1","7-6":"S16","7-7":"OFF","7-8":"S16","7-9":"S16","7-10":"S16","7-11":"S16-1","7-12":"OFF","7-13":"S04","7-14":"S04","7-15":"S04","7-16":"S04","7-17":"S04","7-18":"S04-1","7-19":"OFF","7-20":"S02","7-21":"S02","7-22":"S02","7-23":"S02","7-24":"S02","7-25":"S02","7-26":"OFF","7-27":"S01","7-28":"S01","7-29":"S01","7-30":"S01","7-31":"S01"}},{"id":"KA220003","nama":"ARI JAENURI","category":"TEAM LEADER","role":"PICK PACK","area":"GROUP B","schedule":{"6-28":"S01-1","6-29":"S16","6-30":"OFF","7-1":"S16","7-2":"S16","7-3":"S16","7-4":"S16-1","7-5":"OFF","7-6":"S04","7-7":"S04","7-8":"S04","7-9":"S04","7-10":"S04","7-11":"S04-1","7-12":"OFF","7-13":"S02","7-14":"S02","7-15":"S02","7-16":"S02","7-17":"S02","7-18":"S02","7-19":"OFF","7-20":"S01","7-21":"S01","7-22":"S01","7-23":"S01","7-24":"S01","7-25":"S01","7-26":"S01-1","7-27":"S16","7-28":"OFF","7-29":"S16","7-30":"S16","7-31":"S16"}},{"id":"KA210404","nama":"EKO PRASETYO","category":"TEAM LEADER","role":"PICK PACK","area":"GROUP B","schedule":{"6-28":"OFF","6-29":"S04","6-30":"S04","7-1":"S04","7-2":"S04","7-3":"S04","7-4":"S04-1","7-5":"OFF","7-6":"S02","7-7":"S02","7-8":"S02","7-9":"S02","7-10":"S02","7-11":"S02","7-12":"OFF","7-13":"S01","7-14":"S01","7-15":"S01","7-16":"S01","7-17":"S01","7-18":"S01","7-19":"S01-1","7-20":"S16","7-21":"OFF","7-22":"S16","7-23":"S16","7-24":"S16","7-25":"S16-1","7-26":"OFF","7-27":"S04","7-28":"S04","7-29":"S04","7-30":"S04","7-31":"S04"}},{"id":"KA210188","nama":"DADAN SUPARDAN","category":"TEAM LEADER","role":"PICK PACK","area":"GROUP C","schedule":{"6-28":"OFF","6-29":"S01","6-30":"S01","7-1":"S01","7-2":"S01","7-3":"S01","7-4":"S01-1","7-5":"OFF","7-6":"S04","7-7":"S04","7-8":"S04","7-9":"S04","7-10":"S04","7-11":"S04","7-12":"S04-1","7-13":"S02","7-14":"OFF","7-15":"S02","7-16":"S02","7-17":"S02","7-18":"S02-1","7-19":"OFF","7-20":"S01","7-21":"S01","7-22":"S01","7-23":"S01","7-24":"S01","7-25":"S01-1","7-26":"OFF","7-27":"S04","7-28":"S04","7-29":"S04","7-30":"S04","7-31":"S04"}},{"id":"KA210295","nama":"CHRISTOPHER ALDO EMILIO","category":"TEAM LEADER","role":"PICK PACK","area":"GROUP C","schedule":{"6-28":"S04-1","6-29":"S02","6-30":"OFF","7-1":"S02","7-2":"S02","7-3":"S02","7-4":"S02-1","7-5":"OFF","7-6":"S01","7-7":"S01","7-8":"S01","7-9":"S01","7-10":"S01","7-11":"S01-1","7-12":"OFF","7-13":"S04","7-14":"S04","7-15":"S04","7-16":"S04","7-17":"S04","7-18":"S04","7-19":"S04-1","7-20":"S02","7-21":"OFF","7-22":"S02","7-23":"S02","7-24":"S02","7-25":"S02-1","7-26":"OFF","7-27":"S01","7-28":"S01","7-29":"S01","7-30":"S01","7-31":"S01"}},{"id":"KA210065","nama":"ADE GITA MATIN","category":"TEAM LEADER","role":"PICK PACK","area":"GROUP C","schedule":{"6-28":"OFF","6-29":"S04","6-30":"S04","7-1":"S04","7-2":"S04","7-3":"S04","7-4":"S04","7-5":"S04-1","7-6":"S02","7-7":"OFF","7-8":"S02","7-9":"S02","7-10":"S02","7-11":"S02-1","7-12":"OFF","7-13":"S01","7-14":"S01","7-15":"S01","7-16":"S01","7-17":"S01","7-18":"S01-1","7-19":"OFF","7-20":"S04","7-21":"S04","7-22":"S04","7-23":"S04","7-24":"S04","7-25":"S04","7-26":"S04-1","7-27":"S02","7-28":"OFF","7-29":"S02","7-30":"S02","7-31":"S02"}},{"id":"KA210284","nama":"ACHMAD LUTFI","category":"TEAM LEADER","role":"PICK PACK","area":"GROUP D","schedule":{"6-28":"OFF","6-29":"S04","6-30":"S04","7-1":"S04","7-2":"S04","7-3":"S04","7-4":"S04-1","7-5":"OFF","7-6":"S02","7-7":"S02","7-8":"S02","7-9":"S02","7-10":"S02","7-11":"S02-1","7-12":"OFF","7-13":"S01","7-14":"S01","7-15":"S01","7-16":"S01","7-17":"S01","7-18":"S01-1","7-19":"OFF","7-20":"S04","7-21":"S04","7-22":"S04","7-23":"S04","7-24":"S04","7-25":"S04-1","7-26":"OFF","7-27":"S02","7-28":"S02","7-29":"S02","7-30":"S02","7-31":"S02"}},{"id":"KA220171","nama":"AGUS PRASETYO","category":"TEAM LEADER","role":"PICK PACK","area":"GROUP D","schedule":{"6-28":"OFF","6-29":"S02","6-30":"S02","7-1":"S02","7-2":"S02","7-3":"S02","7-4":"S02-1","7-5":"OFF","7-6":"S01","7-7":"S01","7-8":"S01","7-9":"S01","7-10":"S01","7-11":"S01-1","7-12":"OFF","7-13":"S04","7-14":"S04","7-15":"S04","7-16":"S04","7-17":"S04","7-18":"S04-1","7-19":"OFF","7-20":"S02","7-21":"S02","7-22":"S02","7-23":"S02","7-24":"S02","7-25":"S02-1","7-26":"OFF","7-27":"S01","7-28":"S01","7-29":"S01","7-30":"S01","7-31":"S01"}},{"id":"KA220205","nama":"ACHMAD AKBAR RIZKY PADHOLI","category":"TEAM LEADER","role":"PICK PACK","area":"GROUP D","schedule":{"6-28":"OFF","6-29":"S01","6-30":"S01","7-1":"S01","7-2":"S01","7-3":"S01-2","7-4":"S01-1","7-5":"OFF","7-6":"S04","7-7":"S04","7-8":"S04","7-9":"S04","7-10":"S04","7-11":"S04-1","7-12":"OFF","7-13":"S02","7-14":"S02","7-15":"S02","7-16":"S02","7-17":"S02","7-18":"S02-1","7-19":"OFF","7-20":"S01","7-21":"S01","7-22":"S01","7-23":"S01","7-24":"S01","7-25":"S01-1","7-26":"OFF","7-27":"S04","7-28":"S04","7-29":"S04","7-30":"S04","7-31":"S04"}},{"id":"KA210207","nama":"DANDI ZANUAR ADI PUTRA","category":"TEAM LEADER","role":"PICK PACK","area":"GROUP E","schedule":{"6-28":"OFF","6-29":"S01","6-30":"S01","7-1":"S01","7-2":"S01","7-3":"S01-2","7-4":"S01-1","7-5":"OFF","7-6":"S04","7-7":"S04","7-8":"S04","7-9":"S04","7-10":"S04","7-11":"S04-1","7-12":"OFF","7-13":"S02","7-14":"S02","7-15":"S02","7-16":"S02","7-17":"S02","7-18":"S02-1","7-19":"OFF","7-20":"S04","7-21":"S04","7-22":"S04","7-23":"S04","7-24":"S04","7-25":"S04-1","7-26":"OFF","7-27":"S02","7-28":"S02","7-29":"S02","7-30":"S02","7-31":"S02"}},{"id":"KA231010","nama":"HUSNI TAUFIK RUSWANDI","category":"TEAM LEADER","role":"PICK PACK","area":"GROUP E","schedule":{"6-28":"OFF","6-29":"S02","6-30":"S02","7-1":"S02","7-2":"S02","7-3":"S02","7-4":"S02-1","7-5":"OFF","7-6":"S02","7-7":"S02","7-8":"S02","7-9":"S02","7-10":"S02","7-11":"S02-1","7-12":"OFF","7-13":"S04","7-14":"S04","7-15":"S04","7-16":"S04","7-17":"S04","7-18":"S04-1","7-19":"OFF","7-20":"S02","7-21":"S02","7-22":"S02","7-23":"S02","7-24":"S02","7-25":"S02-1","7-26":"OFF","7-27":"S04","7-28":"S04","7-29":"S04","7-30":"S04","7-31":"S04"}},{"id":"KA120010","nama":"HARDIYANSYAH","category":"TEAM LEADER","role":"PROJECT THAWING","area":"THAWING SEI","schedule":{"6-28":"OFF","6-29":"S01","6-30":"S01","7-1":"S01","7-2":"S01","7-3":"S01-2","7-4":"S01-1","7-5":"OFF","7-6":"S04","7-7":"S04","7-8":"S04","7-9":"S04","7-10":"S04","7-11":"S04-1","7-12":"OFF","7-13":"S02","7-14":"S02","7-15":"S02","7-16":"S02","7-17":"S02","7-18":"S02-1","7-19":"OFF","7-20":"S04","7-21":"S02","7-22":"S13","7-23":"S13","7-24":"S13","7-25":"S13-1","7-26":"OFF","7-27":"S01","7-28":"S01","7-29":"S01","7-30":"S01","7-31":"S01"}},{"id":"KA240117","nama":"AGUNG MULYA AL QODRI","category":"STAFF","role":"PIC THAWING","area":"THAWING SEI","schedule":{"6-28":"S01","6-29":"OFF","6-30":"S02","7-1":"S02","7-2":"S02","7-3":"S02","7-4":"S02-1","7-5":"OFF","7-6":"S01","7-7":"S02","7-8":"S13","7-9":"S13","7-10":"S13","7-11":"S13-1","7-12":"S01","7-13":"S01","7-14":"OFF","7-15":"S01","7-16":"S01","7-17":"S01","7-18":"S01-1","7-19":"S01","7-20":"OFF","7-21":"S04","7-22":"S04","7-23":"S04","7-24":"S04","7-25":"S04-1","7-26":"OFF","7-27":"S04","7-28":"S02","7-29":"S02","7-30":"S02","7-31":"S02"}},{"id":"KA250962","nama":"MOHAMMAD TRYDAYA KIRANA","category":"STAFF","role":"PIC THAWING","area":"THAWING SEI","schedule":{"6-28":"S02","6-29":"S13","6-30":"OFF","7-1":"S13","7-2":"S13","7-3":"S13","7-4":"S13-1","7-5":"S01","7-6":"OFF","7-7":"S01","7-8":"S01","7-9":"S01","7-10":"S01","7-11":"S01-1","7-12":"OFF","7-13":"S04","7-14":"S04","7-15":"S04","7-16":"S04","7-17":"S04","7-18":"S04-1","7-19":"S02","7-20":"S02","7-21":"OFF","7-22":"S02","7-23":"S02","7-24":"S02","7-25":"S02-1","7-26":"S02-1","7-27":"S02","7-28":"OFF","7-29":"S13","7-30":"S13","7-31":"S13"}},{"id":"KA210170","nama":"ZIDAN RAMADAN FIAZ","category":"STAFF","role":"PIC THAWING","area":"THAWING SEI","schedule":{"6-28":"OFF","6-29":"S04","6-30":"S04","7-1":"S04","7-2":"S04","7-3":"S04","7-4":"S04-1","7-5":"S02","7-6":"S02","7-7":"OFF","7-8":"S02","7-9":"S02","7-10":"S02","7-11":"S02-1","7-12":"S02","7-13":"OFF","7-14":"S01","7-15":"S13","7-16":"S13","7-17":"S13","7-18":"S13-1","7-19":"OFF","7-20":"S01","7-21":"S01","7-22":"S01","7-23":"S01","7-24":"S01","7-25":"S01-1","7-26":"S01-1","7-27":"OFF","7-28":"S04","7-29":"S04","7-30":"S04","7-31":"S04"}},{"id":"KA251245","nama":"INDIRA NURSYAHARAH","category":"STAFF","role":"CHECKER SEI","area":"THAWING SEI","schedule":{"6-28":"OFF","6-29":"S01","6-30":"S01","7-1":"S01","7-2":"S01","7-3":"S01","7-4":"S01-1","7-5":"OFF","7-6":"S01","7-7":"S01","7-8":"S01","7-9":"S01","7-10":"S01","7-11":"S01-1","7-12":"OFF","7-13":"S01","7-14":"S01","7-15":"S01","7-16":"S01","7-17":"S01","7-18":"S01-1","7-19":"OFF","7-20":"S01","7-21":"S01","7-22":"S01","7-23":"S01","7-24":"S01","7-25":"S01-1","7-26":"OFF","7-27":"S01","7-28":"S01","7-29":"S01","7-30":"S01","7-31":"S01"}},{"id":"KA252411","nama":"RIDEAN WELLY FADILA","category":"STAFF","role":"CHECKER SEI","area":"THAWING SEI","schedule":{"6-28":"S01","6-29":"OFF","6-30":"S02","7-1":"S02","7-2":"S02","7-3":"S02","7-4":"S02-1","7-5":"OFF","7-6":"S04","7-7":"S02","7-8":"S01","7-9":"S01","7-10":"S01-2","7-11":"S01-1","7-12":"S01","7-13":"OFF","7-14":"S04","7-15":"S04","7-16":"S04","7-17":"S04","7-18":"S04-1","7-19":"S01","7-20":"S02","7-21":"OFF","7-22":"S02","7-23":"S02","7-24":"S02","7-25":"S02-1","7-26":"OFF","7-27":"S04","7-28":"S02","7-29":"S01","7-30":"S01","7-31":"S01-2"}},{"id":"KA252491","nama":"MUHAMMAD FARHAN YUDITAMA","category":"STAFF","role":"CHECKER SEI","area":"THAWING SEI","schedule":{"6-28":"S02","6-29":"S02","6-30":"OFF","7-1":"S01","7-2":"S01","7-3":"S01-2","7-4":"S01-1","7-5":"S01-1","7-6":"OFF","7-7":"S04","7-8":"S04","7-9":"S04","7-10":"S04","7-11":"S04-1","7-12":"OFF","7-13":"S04","7-14":"S02","7-15":"S02","7-16":"S02","7-17":"S02","7-18":"S02-1","7-19":"S02","7-20":"OFF","7-21":"S02","7-22":"S01","7-23":"S01","7-24":"S01","7-25":"S01-1","7-26":"S01","7-27":"OFF","7-28":"S04","7-29":"S04","7-30":"S04","7-31":"S04"}},{"id":"KA261323","nama":"AGUNG AHDIANSAH PERMANA PUTRA","category":"STAFF","role":"CHECKER SEI","area":"THAWING SEI","schedule":{"6-28":"OFF","6-29":"S04","6-30":"S04","7-1":"S04","7-2":"S04","7-3":"S04","7-4":"S04-1","7-5":"S02","7-6":"S02","7-7":"OFF","7-8":"S02","7-9":"S02","7-10":"S02","7-11":"S02-1","7-12":"S02","7-13":"S02","7-14":"OFF","7-15":"S01","7-16":"S01","7-17":"S01-2","7-18":"S01-1","7-19":"OFF","7-20":"S04","7-21":"S04","7-22":"S04","7-23":"S04","7-24":"S04","7-25":"S04-1","7-26":"S02","7-27":"S02","7-28":"OFF","7-29":"S02","7-30":"S02","7-31":"S02"}},{"id":"KA220187","nama":"ROYANI","category":"STAFF","role":"OPERATOR RD","area":"REGULAR","schedule":{"6-28":"OFF","6-29":"S01","6-30":"S01","7-1":"S01","7-2":"S01","7-3":"S01-2","7-4":"S01-1","7-5":"OFF","7-6":"S04","7-7":"S04","7-8":"S04","7-9":"S04","7-10":"S04","7-11":"S04-1","7-12":"OFF","7-13":"S02","7-14":"S02","7-15":"S02","7-16":"S02","7-17":"S02","7-18":"S02-1","7-19":"OFF","7-20":"S01","7-21":"S01","7-22":"S01","7-23":"S01","7-24":"S01-2","7-25":"S01-1","7-26":"OFF","7-27":"S04","7-28":"S04","7-29":"S04","7-30":"S04","7-31":"S04"}},{"id":"KA240209","nama":"HENGKI SETIAWAN","category":"STAFF","role":"OPERATOR RD","area":"REGULAR","schedule":{"6-28":"OFF","6-29":"S02","6-30":"S02","7-1":"S02","7-2":"S02","7-3":"S02","7-4":"S02-1","7-5":"OFF","7-6":"S01","7-7":"S01","7-8":"S01","7-9":"S01","7-10":"S01-2","7-11":"S01-1","7-12":"OFF","7-13":"S04","7-14":"S04","7-15":"S04","7-16":"S04","7-17":"S04","7-18":"S04-1","7-19":"OFF","7-20":"S02","7-21":"S02","7-22":"S02","7-23":"S02","7-24":"S02","7-25":"S02-1","7-26":"OFF","7-27":"S01","7-28":"S01","7-29":"S01","7-30":"S01","7-31":"S01-2"}},{"id":"KA240213","nama":"AJAT MULYANA","category":"STAFF","role":"OPERATOR RD","area":"REGULAR","schedule":{"6-28":"OFF","6-29":"S04","6-30":"S04","7-1":"S04","7-2":"S04","7-3":"S04","7-4":"S04-1","7-5":"OFF","7-6":"S02","7-7":"S02","7-8":"S02","7-9":"S02","7-10":"S02","7-11":"S02-1","7-12":"OFF","7-13":"S01","7-14":"S01","7-15":"S01","7-16":"S01","7-17":"S01-2","7-18":"S01-1","7-19":"OFF","7-20":"S04","7-21":"S04","7-22":"S04","7-23":"S04","7-24":"S04","7-25":"S04-1","7-26":"OFF","7-27":"S02","7-28":"S02","7-29":"S02","7-30":"S02","7-31":"S02"}},{"id":"KA220241","nama":"BRIYAN KARACMAY","category":"STAFF","role":"OPERATOR RD","area":"REGULAR","schedule":{"6-28":"OFF","6-29":"S01","6-30":"S01","7-1":"S01","7-2":"S01","7-3":"S01-2","7-4":"S01-1","7-5":"S19","7-6":"OFF","7-7":"S04","7-8":"S04","7-9":"S04","7-10":"S04","7-11":"S04-1","7-12":"OFF","7-13":"S02","7-14":"S02","7-15":"S02","7-16":"S02","7-17":"S02","7-18":"S02-1","7-19":"OFF","7-20":"S01","7-21":"S01","7-22":"S01","7-23":"S01","7-24":"S01-2","7-25":"S01-1","7-26":"OFF","7-27":"S04","7-28":"S04","7-29":"S04","7-30":"S04","7-31":"S04"}},{"id":"KA210166","nama":"MUSTOPA RAMDANI","category":"STAFF","role":"OPERATOR RD","area":"REGULAR","schedule":{"6-28":"OFF","6-29":"S02","6-30":"S02","7-1":"S02","7-2":"S02","7-3":"S02","7-4":"S02-1","7-5":"OFF","7-6":"S01","7-7":"S01","7-8":"S01","7-9":"S01","7-10":"S01-2","7-11":"S01-1","7-12":"S19","7-13":"OFF","7-14":"S04","7-15":"S04","7-16":"S04","7-17":"S04","7-18":"S04-1","7-19":"OFF","7-20":"S02","7-21":"S02","7-22":"S02","7-23":"S02","7-24":"S02","7-25":"S02-1","7-26":"OFF","7-27":"S01","7-28":"S01","7-29":"S01","7-30":"S01","7-31":"S01-2"}},{"id":"KA210334","nama":"MIDIN","category":"STAFF","role":"OPERATOR RD","area":"REGULAR","schedule":{"6-28":"S19","6-29":"OFF","6-30":"S04","7-1":"S04","7-2":"S04","7-3":"S04","7-4":"S04-1","7-5":"OFF","7-6":"S02","7-7":"S02","7-8":"S02","7-9":"S02","7-10":"S02","7-11":"S02-1","7-12":"OFF","7-13":"S01","7-14":"S01","7-15":"S01","7-16":"S01","7-17":"S01-2","7-18":"S01-1","7-19":"OFF","7-20":"S04","7-21":"S04","7-22":"S04","7-23":"S04","7-24":"S04","7-25":"S04-1","7-26":"OFF","7-27":"S02","7-28":"S02","7-29":"S02","7-30":"S02","7-31":"S02"}},{"id":"KA220297","nama":"ROMAN EFENDI","category":"STAFF","role":"OPERATOR RD","area":"REGULAR","schedule":{"6-28":"OFF","6-29":"S01","6-30":"S01","7-1":"S01","7-2":"S01","7-3":"S01-2","7-4":"S01-1","7-5":"S19","7-6":"OFF","7-7":"S04","7-8":"S04","7-9":"S04","7-10":"S04","7-11":"S04-1","7-12":"OFF","7-13":"S02","7-14":"S02","7-15":"S02","7-16":"S02","7-17":"S02","7-18":"S02-1","7-19":"OFF","7-20":"S01","7-21":"S01","7-22":"S01","7-23":"S01","7-24":"S01-2","7-25":"S01-1","7-26":"OFF","7-27":"S04","7-28":"S04","7-29":"S04","7-30":"S04","7-31":"S04"}},{"id":"KA220908","nama":"WAHMAD MAULANA","category":"STAFF","role":"OPERATOR RD","area":"REGULAR","schedule":{"6-28":"OFF","6-29":"S02","6-30":"S02","7-1":"S02","7-2":"S02","7-3":"S02","7-4":"S02-1","7-5":"OFF","7-6":"S01","7-7":"S01","7-8":"S01","7-9":"S01","7-10":"S01-2","7-11":"S01-1","7-12":"S19","7-13":"OFF","7-14":"S04","7-15":"S04","7-16":"S04","7-17":"S04","7-18":"S04-1","7-19":"OFF","7-20":"S02","7-21":"S02","7-22":"S02","7-23":"S02","7-24":"S02","7-25":"S02-1","7-26":"OFF","7-27":"S01","7-28":"S01","7-29":"S01","7-30":"S01","7-31":"S01-2"}},{"id":"KA220935","nama":"RUSAHADI","category":"STAFF","role":"OPERATOR RD","area":"REGULAR","schedule":{"6-28":"S19","6-29":"OFF","6-30":"S04","7-1":"S04","7-2":"S04","7-3":"S04","7-4":"S04-1","7-5":"OFF","7-6":"S02","7-7":"S02","7-8":"S02","7-9":"S02","7-10":"S02","7-11":"S02-1","7-12":"OFF","7-13":"S01","7-14":"S01","7-15":"S01","7-16":"S01","7-17":"S01-2","7-18":"S01-1","7-19":"S19","7-20":"OFF","7-21":"S04","7-22":"S04","7-23":"S04","7-24":"S04","7-25":"S04-1","7-26":"OFF","7-27":"S02","7-28":"S02","7-29":"S02","7-30":"S02","7-31":"S02"}},{"id":"KA221012","nama":"AHMAD AMIRRUDIN","category":"STAFF","role":"OPERATOR RD","area":"REGULAR","schedule":{"6-28":"OFF","6-29":"S01","6-30":"S01","7-1":"S01","7-2":"S01","7-3":"S01-2","7-4":"S01-1","7-5":"OFF","7-6":"S04","7-7":"S04","7-8":"S04","7-9":"S04","7-10":"S04","7-11":"S04-1","7-12":"OFF","7-13":"S02","7-14":"S02","7-15":"S02","7-16":"S02","7-17":"S02","7-18":"S02-1","7-19":"OFF","7-20":"S01","7-21":"S01","7-22":"S01","7-23":"S01","7-24":"S01-2","7-25":"S01-1","7-26":"S19","7-27":"OFF","7-28":"S04","7-29":"S04","7-30":"S04","7-31":"S04"}},{"id":"KA221218","nama":"RIO ISKANDAR","category":"STAFF","role":"OPERATOR RD","area":"REGULAR","schedule":{"6-28":"OFF","6-29":"S02","6-30":"S02","7-1":"S02","7-2":"S02","7-3":"S02","7-4":"S02-1","7-5":"OFF","7-6":"S01","7-7":"S01","7-8":"S01","7-9":"S01","7-10":"S01-2","7-11":"S01-1","7-12":"OFF","7-13":"S04","7-14":"S04","7-15":"S04","7-16":"S04","7-17":"S04","7-18":"S04-1","7-19":"OFF","7-20":"S02","7-21":"S02","7-22":"S02","7-23":"S02","7-24":"S02","7-25":"S02-1","7-26":"OFF","7-27":"S01","7-28":"S01","7-29":"S01","7-30":"S01","7-31":"S01-2"}},{"id":"KA240134","nama":"SURYA RAMADHAN","category":"STAFF","role":"OPERATOR RD","area":"REGULAR","schedule":{"6-28":"OFF","6-29":"S04","6-30":"S04","7-1":"S04","7-2":"S04","7-3":"S04","7-4":"S04-1","7-5":"OFF","7-6":"S02","7-7":"S02","7-8":"S02","7-9":"S02","7-10":"S02","7-11":"S02-1","7-12":"OFF","7-13":"S01","7-14":"S01","7-15":"S01","7-16":"S01","7-17":"S01-2","7-18":"S01-1","7-19":"S19","7-20":"OFF","7-21":"S04","7-22":"S04","7-23":"S04","7-24":"S04","7-25":"S04-1","7-26":"OFF","7-27":"S02","7-28":"S02","7-29":"S02","7-30":"S02","7-31":"S02"}},{"id":"KA220153","nama":"SYAHID HASAN BASRI","category":"STAFF","role":"OPERATOR RD","area":"REGULAR","schedule":{"6-28":"OFF","6-29":"S01","6-30":"S01","7-1":"S01","7-2":"S01","7-3":"S01-2","7-4":"S01-1","7-5":"OFF","7-6":"S04","7-7":"S04","7-8":"S04","7-9":"S04","7-10":"S04","7-11":"S04-1","7-12":"OFF","7-13":"S02","7-14":"S02","7-15":"S02","7-16":"S02","7-17":"S02","7-18":"S02-1","7-19":"OFF","7-20":"S01","7-21":"S01","7-22":"S01","7-23":"S01","7-24":"S01-2","7-25":"S01-1","7-26":"S19","7-27":"OFF","7-28":"S04","7-29":"S04","7-30":"S04","7-31":"S04"}},{"id":"KA240135","nama":"AMAR SAPUTRA","category":"STAFF","role":"OPERATOR RD","area":"REGULAR","schedule":{"6-28":"OFF","6-29":"S02","6-30":"S02","7-1":"S02","7-2":"S02","7-3":"S02","7-4":"S02-1","7-5":"OFF","7-6":"S01","7-7":"S01","7-8":"S01","7-9":"S01","7-10":"S01-2","7-11":"S01-1","7-12":"OFF","7-13":"S04","7-14":"S04","7-15":"S04","7-16":"S04","7-17":"S04","7-18":"S04-1","7-19":"OFF","7-20":"S02","7-21":"S02","7-22":"S02","7-23":"S02","7-24":"S02","7-25":"S02-1","7-26":"OFF","7-27":"S01","7-28":"S01","7-29":"S01","7-30":"S01","7-31":"S01-2"}},{"id":"KA210420","nama":"ROBUN GOFUR","category":"STAFF","role":"OPERATOR RD","area":"REGULAR","schedule":{"6-28":"OFF","6-29":"S04","6-30":"S04","7-1":"S04","7-2":"S04","7-3":"S04","7-4":"S04-1","7-5":"OFF","7-6":"S02","7-7":"S02","7-8":"S02","7-9":"S02","7-10":"S02","7-11":"S02-1","7-12":"OFF","7-13":"S01","7-14":"S01","7-15":"S01","7-16":"S01","7-17":"S01-2","7-18":"S01-1","7-19":"OFF","7-20":"S04","7-21":"S04","7-22":"S04","7-23":"S04","7-24":"S04","7-25":"S04-1","7-26":"OFF","7-27":"S02","7-28":"S02","7-29":"S02","7-30":"S02","7-31":"S02"}},{"id":"KA220168","nama":"RIDWAN HANAPI","category":"STAFF","role":"OPERATOR RD","area":"REGULAR","schedule":{"6-28":"S19","6-29":"S19","6-30":"S19","7-1":"S19","7-2":"S19","7-3":"S19","7-4":"OFF","7-5":"S19","7-6":"S19","7-7":"S19","7-8":"S19","7-9":"S19","7-10":"S19","7-11":"OFF","7-12":"S19","7-13":"S19","7-14":"S19","7-15":"S19","7-16":"S19","7-17":"S19","7-18":"OFF","7-19":"S19","7-20":"S19","7-21":"S19","7-22":"S19","7-23":"S19","7-24":"S19","7-25":"OFF","7-26":"S19","7-27":"S19","7-28":"S19","7-29":"S19","7-30":"S19","7-31":"S19"}},{"id":"KA210382","nama":"ARBY RIANDANA","category":"STAFF","role":"OPERATOR RD","area":"KONSOLIDATOR","schedule":{"6-28":"OFF","6-29":"S22","6-30":"S22","7-1":"S22","7-2":"S22","7-3":"S22","7-4":"S22-1","7-5":"OFF","7-6":"S02","7-7":"S02","7-8":"S02","7-9":"S02","7-10":"S02","7-11":"S02-1","7-12":"OFF","7-13":"S01","7-14":"S01","7-15":"S01","7-16":"S01","7-17":"S01-2","7-18":"S01-1","7-19":"OFF","7-20":"S22","7-21":"S22","7-22":"S22","7-23":"S22","7-24":"S22","7-25":"S22-1","7-26":"OFF","7-27":"S02","7-28":"S02","7-29":"S02","7-30":"S02","7-31":"S02"}},{"id":"KA210394","nama":"CHAIRUL AKILI HIDAYAT","category":"STAFF","role":"OPERATOR RD","area":"KONSOLIDATOR","schedule":{"6-28":"OFF","6-29":"S02","6-30":"S02","7-1":"S02","7-2":"S02","7-3":"S02","7-4":"S02-1","7-5":"OFF","7-6":"S01","7-7":"S01","7-8":"S01","7-9":"S01","7-10":"S01-2","7-11":"S01-1","7-12":"OFF","7-13":"S22","7-14":"S22","7-15":"S22","7-16":"S22","7-17":"S22","7-18":"S22-1","7-19":"OFF","7-20":"S02","7-21":"S02","7-22":"S02","7-23":"S02","7-24":"S02","7-25":"S02-1","7-26":"OFF","7-27":"S01","7-28":"S01","7-29":"S01","7-30":"S01","7-31":"S01-2"}},{"id":"KA250925","nama":"RAFLI NUR RAMADHAN","category":"STAFF","role":"OPERATOR RD","area":"KONSOLIDATOR","schedule":{"6-28":"OFF","6-29":"S01","6-30":"S01","7-1":"S01","7-2":"S01","7-3":"S01-2","7-4":"S01-1","7-5":"OFF","7-6":"S22","7-7":"S22","7-8":"S22","7-9":"S22","7-10":"S22","7-11":"S22-1","7-12":"OFF","7-13":"S02","7-14":"S02","7-15":"S02","7-16":"S02","7-17":"S02","7-18":"S02-1","7-19":"OFF","7-20":"S01","7-21":"S01","7-22":"S01","7-23":"S01","7-24":"S01-2","7-25":"S01-1","7-26":"OFF","7-27":"S22","7-28":"S22","7-29":"S22","7-30":"S22","7-31":"S22"}},{"id":"KA120037","nama":"SUPARDI","category":"STAFF","role":"OPERATOR PE","area":"KONSOLIDATOR","schedule":{"6-28":"OFF","6-29":"S13","6-30":"S13","7-1":"S13","7-2":"S13","7-3":"S13","7-4":"S13-1","7-5":"OFF","7-6":"S01","7-7":"S01","7-8":"S01","7-9":"S01","7-10":"S01-2","7-11":"S01-1","7-12":"OFF","7-13":"S22","7-14":"S22","7-15":"S22","7-16":"S22","7-17":"S22","7-18":"S22-1","7-19":"OFF","7-20":"S02","7-21":"S02","7-22":"S02","7-23":"S02","7-24":"S02","7-25":"S02-1","7-26":"OFF","7-27":"S13","7-28":"S13","7-29":"S13","7-30":"S13","7-31":"S13"}},{"id":"KA250621","nama":"ARYA PUTRA PRATAMA","category":"STAFF","role":"OPERATOR PE","area":"KONSOLIDATOR","schedule":{"6-28":"OFF","6-29":"S22","6-30":"S22","7-1":"S22","7-2":"S22","7-3":"S22","7-4":"S22-1","7-5":"OFF","7-6":"S02","7-7":"S02","7-8":"S02","7-9":"S02","7-10":"S02","7-11":"S02-1","7-12":"OFF","7-13":"S13","7-14":"S13","7-15":"S13","7-16":"S13","7-17":"S13","7-18":"S13-1","7-19":"OFF","7-20":"S01","7-21":"S01","7-22":"S01","7-23":"S01","7-24":"S01-2","7-25":"S01-1","7-26":"OFF","7-27":"S22","7-28":"S22","7-29":"S22","7-30":"S22","7-31":"S22"}},{"id":"KA250624","nama":"NURKHOLIS MAJID","category":"STAFF","role":"OPERATOR PE","area":"KONSOLIDATOR","schedule":{"6-28":"OFF","6-29":"S02","6-30":"S02","7-1":"S02","7-2":"S02","7-3":"S02","7-4":"S02-1","7-5":"OFF","7-6":"S13","7-7":"S13","7-8":"S13","7-9":"S13","7-10":"S13","7-11":"S13-1","7-12":"OFF","7-13":"S01","7-14":"S01","7-15":"S01","7-16":"S01","7-17":"S01-2","7-18":"S01-1","7-19":"OFF","7-20":"S22","7-21":"S22","7-22":"S22","7-23":"S22","7-24":"S22","7-25":"S22-1","7-26":"OFF","7-27":"S02","7-28":"S02","7-29":"S02","7-30":"S02","7-31":"S02"}},{"id":"KA251284","nama":"ALBICELESTE SQUADRA","category":"STAFF","role":"OPERATOR PE","area":"KONSOLIDATOR","schedule":{"6-28":"OFF","6-29":"S01","6-30":"S01","7-1":"S01","7-2":"S01","7-3":"S01-2","7-4":"S01-1","7-5":"OFF","7-6":"S22","7-7":"S22","7-8":"S22","7-9":"S22","7-10":"S22","7-11":"S22-1","7-12":"OFF","7-13":"S02","7-14":"S02","7-15":"S02","7-16":"S02","7-17":"S02","7-18":"S02-1","7-19":"OFF","7-20":"S13","7-21":"S13","7-22":"S13","7-23":"S13","7-24":"S13","7-25":"S13-1","7-26":"OFF","7-27":"S01","7-28":"S01","7-29":"S01","7-30":"S01","7-31":"S01-2"}},{"id":"KA210394","nama":"WIYANTO SULISTIYO","category":"STAFF","role":"OPERATOR PE","area":"REGULAR","schedule":{"6-28":"S19","6-29":"OFF","6-30":"S04","7-1":"S04","7-2":"S04","7-3":"S04","7-4":"S04-1","7-5":"OFF","7-6":"S02","7-7":"S02","7-8":"S02","7-9":"S02","7-10":"S02","7-11":"S02-1","7-12":"OFF","7-13":"S01","7-14":"S01","7-15":"S01","7-16":"S01","7-17":"S01-2","7-18":"S01-1","7-19":"OFF","7-20":"S04","7-21":"S04","7-22":"S04","7-23":"S04","7-24":"S04","7-25":"S04-1","7-26":"OFF","7-27":"S02","7-28":"S02","7-29":"S02","7-30":"S02","7-31":"S02"}},{"id":"KA220243","nama":"SAMSURI","category":"STAFF","role":"OPERATOR PE","area":"REGULAR","schedule":{"6-28":"OFF","6-29":"S04","6-30":"S04","7-1":"S04","7-2":"S04","7-3":"S04","7-4":"S04-1","7-5":"OFF","7-6":"S02","7-7":"S02","7-8":"S02","7-9":"S02","7-10":"S02","7-11":"S02-1","7-12":"OFF","7-13":"S01","7-14":"S01","7-15":"S01","7-16":"S01","7-17":"S01-2","7-18":"S01-1","7-19":"OFF","7-20":"S04","7-21":"S04","7-22":"S04","7-23":"S04","7-24":"S04","7-25":"S04-1","7-26":"OFF","7-27":"S02","7-28":"S02","7-29":"S02","7-30":"S02","7-31":"S02"}},{"id":"KA220346","nama":"HIKMAT SURYAMAN","category":"STAFF","role":"OPERATOR PE","area":"REGULAR","schedule":{"6-28":"OFF","6-29":"S01","6-30":"S01","7-1":"S01","7-2":"S01","7-3":"S01-2","7-4":"S01-1","7-5":"S19","7-6":"OFF","7-7":"S04","7-8":"S04","7-9":"S04","7-10":"S04","7-11":"S04-1","7-12":"OFF","7-13":"S02","7-14":"S02","7-15":"S02","7-16":"S02","7-17":"S02","7-18":"S02-1","7-19":"OFF","7-20":"S01","7-21":"S01","7-22":"S01","7-23":"S01","7-24":"S01-2","7-25":"S01-1","7-26":"OFF","7-27":"S04","7-28":"S04","7-29":"S04","7-30":"S04","7-31":"S04"}},{"id":"KA240212","nama":"MUHAMAD ANANDA NUGRAHA","category":"STAFF","role":"OPERATOR PE","area":"REGULAR","schedule":{"6-28":"OFF","6-29":"S01","6-30":"S01","7-1":"S01","7-2":"S01","7-3":"S01-2","7-4":"S01-1","7-5":"OFF","7-6":"S04","7-7":"S04","7-8":"S04","7-9":"S04","7-10":"S04","7-11":"S04-1","7-12":"OFF","7-13":"S02","7-14":"S02","7-15":"S02","7-16":"S02","7-17":"S02","7-18":"S02-1","7-19":"OFF","7-20":"S01","7-21":"S01","7-22":"S01","7-23":"S01","7-24":"S01-2","7-25":"S01-1","7-26":"S19","7-27":"OFF","7-28":"S04","7-29":"S04","7-30":"S04","7-31":"S04"}},{"id":"KA240851","nama":"FAJRI SIHABUDIN","category":"STAFF","role":"OPERATOR PE","area":"REGULAR","schedule":{"6-28":"OFF","6-29":"S01","6-30":"S01","7-1":"S01","7-2":"S01","7-3":"S01-2","7-4":"S01-1","7-5":"OFF","7-6":"S04","7-7":"S04","7-8":"S04","7-9":"S04","7-10":"S04","7-11":"S04-1","7-12":"OFF","7-13":"S02","7-14":"S02","7-15":"S02","7-16":"S02","7-17":"S02","7-18":"S02-1","7-19":"OFF","7-20":"S01","7-21":"S01","7-22":"S01","7-23":"S01","7-24":"S01-2","7-25":"S01-1","7-26":"OFF","7-27":"S04","7-28":"S04","7-29":"S04","7-30":"S04","7-31":"S04"}},{"id":"KA241209","nama":"FAQIH DWI ANGGARA","category":"STAFF","role":"OPERATOR PE","area":"REGULAR","schedule":{"6-28":"OFF","6-29":"S02","6-30":"S02","7-1":"S02","7-2":"S02","7-3":"S02","7-4":"S02-1","7-5":"OFF","7-6":"S01","7-7":"S01","7-8":"S01","7-9":"S01","7-10":"S01-2","7-11":"S01-1","7-12":"S19","7-13":"OFF","7-14":"S04","7-15":"S04","7-16":"S04","7-17":"S04","7-18":"S04-1","7-19":"OFF","7-20":"S02","7-21":"S02","7-22":"S02","7-23":"S02","7-24":"S02","7-25":"S02-1","7-26":"OFF","7-27":"S01","7-28":"S01","7-29":"S01","7-30":"S01","7-31":"S01-2"}},{"id":"KA241214","nama":"REZA NURIVAN","category":"STAFF","role":"OPERATOR PE","area":"REGULAR","schedule":{"6-28":"OFF","6-29":"S02","6-30":"S02","7-1":"S02","7-2":"S02","7-3":"S02","7-4":"S02-1","7-5":"OFF","7-6":"S01","7-7":"S01","7-8":"S01","7-9":"S01","7-10":"S01-2","7-11":"S01-1","7-12":"OFF","7-13":"S04","7-14":"S04","7-15":"S04","7-16":"S04","7-17":"S04","7-18":"S04-1","7-19":"OFF","7-20":"S02","7-21":"S02","7-22":"S02","7-23":"S02","7-24":"S02","7-25":"S02-1","7-26":"OFF","7-27":"S01","7-28":"S01","7-29":"S01","7-30":"S01","7-31":"S01-2"}},{"id":"KA250518","nama":"PUDJA EKO HARIYANTO","category":"STAFF","role":"OPERATOR PE","area":"REGULAR","schedule":{"6-28":"OFF","6-29":"S02","6-30":"S02","7-1":"S02","7-2":"S02","7-3":"S02","7-4":"S02-1","7-5":"OFF","7-6":"S01","7-7":"S01","7-8":"S01","7-9":"S01","7-10":"S01-2","7-11":"S01-1","7-12":"OFF","7-13":"S04","7-14":"S04","7-15":"S04","7-16":"S04","7-17":"S04","7-18":"S04-1","7-19":"OFF","7-20":"S02","7-21":"S02","7-22":"S02","7-23":"S02","7-24":"S02","7-25":"S02-1","7-26":"OFF","7-27":"S01","7-28":"S01","7-29":"S01","7-30":"S01","7-31":"S01-2"}},{"id":"KA250921","nama":"MUHAMMAD APRIANSYAH","category":"STAFF","role":"OPERATOR PE","area":"REGULAR","schedule":{"6-28":"OFF","6-29":"S04","6-30":"S04","7-1":"S04","7-2":"S04","7-3":"S04","7-4":"S04-1","7-5":"OFF","7-6":"S02","7-7":"S02","7-8":"S02","7-9":"S02","7-10":"S02","7-11":"S02-1","7-12":"OFF","7-13":"S01","7-14":"S01","7-15":"S01","7-16":"S01","7-17":"S01-2","7-18":"S01-1","7-19":"S19","7-20":"OFF","7-21":"S04","7-22":"S04","7-23":"S04","7-24":"S04","7-25":"S04-1","7-26":"OFF","7-27":"S02","7-28":"S02","7-29":"S02","7-30":"S02","7-31":"S02"}},{"id":"KA240122","nama":"MUHAMAD YAZID BASTOMI","category":"STAFF","role":"OPERATOR PE","area":"REGULAR","schedule":{"6-28":"OFF","6-29":"S01","6-30":"S01","7-1":"S01","7-2":"S01","7-3":"S01-2","7-4":"S01-1","7-5":"OFF","7-6":"S01","7-7":"S01","7-8":"S01","7-9":"S01","7-10":"S01-2","7-11":"S01-1","7-12":"OFF","7-13":"S01","7-14":"S01","7-15":"S01","7-16":"S01","7-17":"S01-2","7-18":"S01-1","7-19":"OFF","7-20":"S01","7-21":"S01","7-22":"S01","7-23":"S01","7-24":"S01-2","7-25":"S01-1","7-26":"OFF","7-27":"S01","7-28":"S01","7-29":"S01","7-30":"S01","7-31":"S01-2"}},{"id":"KA210359","nama":"VIJAY BIL CLINTON","category":"STAFF","role":"CHECKER","area":"REGULAR","schedule":{"6-28":"OFF","6-29":"S04","6-30":"S04","7-1":"S04","7-2":"S04","7-3":"S04","7-4":"S04-1","7-5":"OFF","7-6":"S02","7-7":"S02","7-8":"S02","7-9":"S02","7-10":"S02","7-11":"S02-1","7-12":"OFF","7-13":"S01","7-14":"S01","7-15":"S01","7-16":"S01","7-17":"S01-2","7-18":"S01-1","7-19":"OFF","7-20":"S04","7-21":"S04","7-22":"S04","7-23":"S04","7-24":"S04","7-25":"S04-1","7-26":"OFF","7-27":"S02","7-28":"S02","7-29":"S02","7-30":"S02","7-31":"S02"}},{"id":"KA220012","nama":"NUGI WAHYU RAMADAN","category":"STAFF","role":"CHECKER","area":"REGULAR","schedule":{"6-28":"OFF","6-29":"S04","6-30":"S04","7-1":"S04","7-2":"S04","7-3":"S04","7-4":"S04-1","7-5":"OFF","7-6":"S02","7-7":"S02","7-8":"S02","7-9":"S02","7-10":"S02","7-11":"S02-1","7-12":"OFF","7-13":"S01","7-14":"S01","7-15":"S01","7-16":"S01","7-17":"S01-2","7-18":"S01-1","7-19":"OFF","7-20":"S04","7-21":"S04","7-22":"S04","7-23":"S04","7-24":"S04","7-25":"S04-1","7-26":"OFF","7-27":"S02","7-28":"S02","7-29":"S02","7-30":"S02","7-31":"S02"}},{"id":"KA220041","nama":"FERRY ALPIANTO SEMBIRING","category":"STAFF","role":"CHECKER","area":"REGULAR","schedule":{"6-28":"OFF","6-29":"S04","6-30":"S04","7-1":"S04","7-2":"S04","7-3":"S04","7-4":"S04-1","7-5":"OFF","7-6":"S02","7-7":"S02","7-8":"S02","7-9":"S02","7-10":"S02","7-11":"S02-1","7-12":"OFF","7-13":"S01","7-14":"S01","7-15":"S01","7-16":"S01","7-17":"S01-2","7-18":"S01-1","7-19":"OFF","7-20":"S04","7-21":"S04","7-22":"S04","7-23":"S04","7-24":"S04","7-25":"S04-1","7-26":"OFF","7-27":"S02","7-28":"S02","7-29":"S02","7-30":"S02","7-31":"S02"}},{"id":"KA220076","nama":"NURMAN NURHAKIM","category":"STAFF","role":"CHECKER","area":"REGULAR","schedule":{"6-28":"OFF","6-29":"S04","6-30":"S04","7-1":"S04","7-2":"S04","7-3":"S04","7-4":"S04-1","7-5":"OFF","7-6":"S02","7-7":"S02","7-8":"S02","7-9":"S02","7-10":"S02","7-11":"S02-1","7-12":"OFF","7-13":"S01","7-14":"S01","7-15":"S01","7-16":"S01","7-17":"S01-2","7-18":"S01-1","7-19":"OFF","7-20":"S04","7-21":"S04","7-22":"S04","7-23":"S04","7-24":"S04","7-25":"S04-1","7-26":"OFF","7-27":"S02","7-28":"S02","7-29":"S02","7-30":"S02","7-31":"S02"}},{"id":"KA250516","nama":"MUHAMAD FAREL","category":"STAFF","role":"CHECKER","area":"REGULAR","schedule":{"6-28":"OFF","6-29":"S04","6-30":"S04","7-1":"S04","7-2":"S04","7-3":"S04","7-4":"S04-1","7-5":"OFF","7-6":"S02","7-7":"S02","7-8":"S02","7-9":"S02","7-10":"S02","7-11":"S02-1","7-12":"OFF","7-13":"S01","7-14":"S01","7-15":"S01","7-16":"S01","7-17":"S01-2","7-18":"S01-1","7-19":"OFF","7-20":"S04","7-21":"S04","7-22":"S04","7-23":"S04","7-24":"S04","7-25":"S04-1","7-26":"OFF","7-27":"S02","7-28":"S02","7-29":"S02","7-30":"S02","7-31":"S02"}},{"id":"KA220296","nama":"M. DARIPIN","category":"STAFF","role":"CHECKER","area":"REGULAR","schedule":{"6-28":"OFF","6-29":"S04","6-30":"S04","7-1":"S04","7-2":"S04","7-3":"S04","7-4":"S04-1","7-5":"OFF","7-6":"S02","7-7":"S02","7-8":"S02","7-9":"S02","7-10":"S02","7-11":"S02-1","7-12":"OFF","7-13":"S01","7-14":"S01","7-15":"S01","7-16":"S01","7-17":"S01-2","7-18":"S01-1","7-19":"OFF","7-20":"S04","7-21":"S04","7-22":"S04","7-23":"S04","7-24":"S04","7-25":"S04-1","7-26":"OFF","7-27":"S02","7-28":"S02","7-29":"S02","7-30":"S02","7-31":"S02"}},{"id":"KA220314","nama":"IYAN SAPUTRA","category":"STAFF","role":"CHECKER","area":"REGULAR","schedule":{"6-28":"OFF","6-29":"S02","6-30":"S02","7-1":"S02","7-2":"S02","7-3":"S02","7-4":"S02-1","7-5":"OFF","7-6":"S01","7-7":"S01","7-8":"S01","7-9":"S01","7-10":"S01-2","7-11":"S01-1","7-12":"OFF","7-13":"S04","7-14":"S04","7-15":"S04","7-16":"S04","7-17":"S04","7-18":"S04-1","7-19":"OFF","7-20":"S02","7-21":"S02","7-22":"S02","7-23":"S02","7-24":"S02","7-25":"S02-1","7-26":"OFF","7-27":"S01","7-28":"S01","7-29":"S01","7-30":"S01","7-31":"S01-2"}},{"id":"KA220905","nama":"MOHAMAD RANDY IRAWAN","category":"STAFF","role":"CHECKER","area":"REGULAR","schedule":{"6-28":"OFF","6-29":"S02","6-30":"S02","7-1":"S02","7-2":"S02","7-3":"S02","7-4":"S02-1","7-5":"OFF","7-6":"S01","7-7":"S01","7-8":"S01","7-9":"S01","7-10":"S01-2","7-11":"S01-1","7-12":"OFF","7-13":"S04","7-14":"S04","7-15":"S04","7-16":"S04","7-17":"S04","7-18":"S04-1","7-19":"OFF","7-20":"S02","7-21":"S02","7-22":"S02","7-23":"S02","7-24":"S02","7-25":"S02-1","7-26":"OFF","7-27":"S01","7-28":"S01","7-29":"S01","7-30":"S01","7-31":"S01-2"}},{"id":"KA221014","nama":"JENI JOHANI","category":"STAFF","role":"CHECKER","area":"REGULAR","schedule":{"6-28":"OFF","6-29":"S02","6-30":"S02","7-1":"S02","7-2":"S02","7-3":"S02","7-4":"S02-1","7-5":"OFF","7-6":"S01","7-7":"S01","7-8":"S01","7-9":"S01","7-10":"S01-2","7-11":"S01-1","7-12":"OFF","7-13":"S04","7-14":"S04","7-15":"S04","7-16":"S04","7-17":"S04","7-18":"S04-1","7-19":"OFF","7-20":"S02","7-21":"S02","7-22":"S02","7-23":"S02","7-24":"S02","7-25":"S02-1","7-26":"OFF","7-27":"S01","7-28":"S01","7-29":"S01","7-30":"S01","7-31":"S01-2"}},{"id":"KA240120","nama":"ARJUN PRASONI","category":"STAFF","role":"CHECKER","area":"REGULAR","schedule":{"6-28":"OFF","6-29":"S02","6-30":"S02","7-1":"S02","7-2":"S02","7-3":"S02","7-4":"S02-1","7-5":"OFF","7-6":"S01","7-7":"S01","7-8":"S01","7-9":"S01","7-10":"S01-2","7-11":"S01-1","7-12":"OFF","7-13":"S04","7-14":"S04","7-15":"S04","7-16":"S04","7-17":"S04","7-18":"S04-1","7-19":"OFF","7-20":"S02","7-21":"S02","7-22":"S02","7-23":"S02","7-24":"S02","7-25":"S02-1","7-26":"OFF","7-27":"S01","7-28":"S01","7-29":"S01","7-30":"S01","7-31":"S01-2"}},{"id":"KA250691","nama":"MOHAMAD ANANDIKA FATKURIZKI","category":"STAFF","role":"CHECKER","area":"REGULAR","schedule":{"6-28":"OFF","6-29":"S02","6-30":"S02","7-1":"S02","7-2":"S02","7-3":"S02","7-4":"S02-1","7-5":"OFF","7-6":"S01","7-7":"S01","7-8":"S01","7-9":"S01","7-10":"S01-2","7-11":"S01-1","7-12":"OFF","7-13":"S04","7-14":"S04","7-15":"S04","7-16":"S04","7-17":"S04","7-18":"S04-1","7-19":"OFF","7-20":"S02","7-21":"S02","7-22":"S02","7-23":"S02","7-24":"S02","7-25":"S02-1","7-26":"OFF","7-27":"S01","7-28":"S01","7-29":"S01","7-30":"S01","7-31":"S01-2"}},{"id":"KA240109","nama":"KARDIYAN","category":"STAFF","role":"CHECKER","area":"REGULAR","schedule":{"6-28":"OFF","6-29":"S02","6-30":"S02","7-1":"S02","7-2":"S02","7-3":"S02","7-4":"S02-1","7-5":"OFF","7-6":"S01","7-7":"S01","7-8":"S01","7-9":"S01","7-10":"S01-2","7-11":"S01-1","7-12":"OFF","7-13":"S04","7-14":"S04","7-15":"S04","7-16":"S04","7-17":"S04","7-18":"S04-1","7-19":"OFF","7-20":"S02","7-21":"S02","7-22":"S02","7-23":"S02","7-24":"S02","7-25":"S02-1","7-26":"OFF","7-27":"S01","7-28":"S01","7-29":"S01","7-30":"S01","7-31":"S01-2"}},{"id":"KA240111","nama":"BAGAS RAHMATULLOH","category":"STAFF","role":"CHECKER","area":"REGULAR","schedule":{"6-28":"OFF","6-29":"S01","6-30":"S01","7-1":"S01","7-2":"S01","7-3":"S01-2","7-4":"S01-1","7-5":"OFF","7-6":"S04","7-7":"S04","7-8":"S04","7-9":"S04","7-10":"S04","7-11":"S04-1","7-12":"OFF","7-13":"S02","7-14":"S02","7-15":"S02","7-16":"S02","7-17":"S02","7-18":"S02-1","7-19":"OFF","7-20":"S01","7-21":"S01","7-22":"S01","7-23":"S01","7-24":"S01-2","7-25":"S01-1","7-26":"OFF","7-27":"S04","7-28":"S04","7-29":"S04","7-30":"S04","7-31":"S04"}},{"id":"KA240114","nama":"MUHAMAD ABDUL MAJID","category":"STAFF","role":"CHECKER","area":"REGULAR","schedule":{"6-28":"OFF","6-29":"S01","6-30":"S01","7-1":"S01","7-2":"S01","7-3":"S01-2","7-4":"S01-1","7-5":"OFF","7-6":"S04","7-7":"S04","7-8":"S04","7-9":"S04","7-10":"S04","7-11":"S04-1","7-12":"OFF","7-13":"S02","7-14":"S02","7-15":"S02","7-16":"S02","7-17":"S02","7-18":"S02-1","7-19":"OFF","7-20":"S01","7-21":"S01","7-22":"S01","7-23":"S01","7-24":"S01-2","7-25":"S01-1","7-26":"OFF","7-27":"S04","7-28":"S04","7-29":"S04","7-30":"S04","7-31":"S04"}},{"id":"KA240115","nama":"TRI SURYANA","category":"STAFF","role":"CHECKER","area":"REGULAR","schedule":{"6-28":"OFF","6-29":"S01","6-30":"S01","7-1":"S01","7-2":"S01","7-3":"S01-2","7-4":"S01-1","7-5":"OFF","7-6":"S04","7-7":"S04","7-8":"S04","7-9":"S04","7-10":"S04","7-11":"S04-1","7-12":"OFF","7-13":"S02","7-14":"S02","7-15":"S02","7-16":"S02","7-17":"S02","7-18":"S02-1","7-19":"OFF","7-20":"S01","7-21":"S01","7-22":"S01","7-23":"S01","7-24":"S01-2","7-25":"S01-1","7-26":"OFF","7-27":"S04","7-28":"S04","7-29":"S04","7-30":"S04","7-31":"S04"}},{"id":"KA240121","nama":"DENDI HARYADI","category":"STAFF","role":"CHECKER","area":"REGULAR","schedule":{"6-28":"OFF","6-29":"S01","6-30":"S01","7-1":"S01","7-2":"S01","7-3":"S01-2","7-4":"S01-1","7-5":"OFF","7-6":"S04","7-7":"S04","7-8":"S04","7-9":"S04","7-10":"S04","7-11":"S04-1","7-12":"OFF","7-13":"S02","7-14":"S02","7-15":"S02","7-16":"S02","7-17":"S02","7-18":"S02-1","7-19":"OFF","7-20":"S01","7-21":"S01","7-22":"S01","7-23":"S01","7-24":"S01-2","7-25":"S01-1","7-26":"OFF","7-27":"S04","7-28":"S04","7-29":"S04","7-30":"S04","7-31":"S04"}},{"id":"KA250623","nama":"RIKI FADILA","category":"STAFF","role":"CHECKER","area":"REGULAR","schedule":{"6-28":"OFF","6-29":"S01","6-30":"S01","7-1":"S01","7-2":"S01","7-3":"S01-2","7-4":"S01-1","7-5":"OFF","7-6":"S04","7-7":"S04","7-8":"S04","7-9":"S04","7-10":"S04","7-11":"S04-1","7-12":"OFF","7-13":"S02","7-14":"S02","7-15":"S02","7-16":"S02","7-17":"S02","7-18":"S02-1","7-19":"OFF","7-20":"S01","7-21":"S01","7-22":"S01","7-23":"S01","7-24":"S01-2","7-25":"S01-1","7-26":"OFF","7-27":"S04","7-28":"S04","7-29":"S04","7-30":"S04","7-31":"S04"}},{"id":"KA240133","nama":"IBRAHIM PADILAH","category":"STAFF","role":"CHECKER","area":"REGULAR","schedule":{"6-28":"OFF","6-29":"S01","6-30":"S01","7-1":"S01","7-2":"S01","7-3":"S01-2","7-4":"S01-1","7-5":"OFF","7-6":"S04","7-7":"S04","7-8":"S04","7-9":"S04","7-10":"S04","7-11":"S04-1","7-12":"OFF","7-13":"S02","7-14":"S02","7-15":"S02","7-16":"S02","7-17":"S02","7-18":"S02-1","7-19":"OFF","7-20":"S01","7-21":"S01","7-22":"S01","7-23":"S01","7-24":"S01-2","7-25":"S01-1","7-26":"OFF","7-27":"S04","7-28":"S04","7-29":"S04","7-30":"S04","7-31":"S04"}},{"id":"KA240205","nama":"BRANDO T.P. PARDOSI","category":"STAFF","role":"CHECKER","area":"REGULAR","schedule":{"6-28":"OFF","6-29":"S19","6-30":"S19","7-1":"S19","7-2":"S19","7-3":"S19","7-4":"S19-1","7-5":"OFF","7-6":"S13","7-7":"S13","7-8":"S13","7-9":"S13","7-10":"S13","7-11":"S13-1","7-12":"OFF","7-13":"S10","7-14":"S10","7-15":"S10","7-16":"S10","7-17":"S10-2","7-18":"S10-1","7-19":"OFF","7-20":"S04","7-21":"S03","7-22":"S03","7-23":"S03","7-24":"S03","7-25":"S03-1","7-26":"OFF","7-27":"S19","7-28":"S19","7-29":"S19","7-30":"S19","7-31":"S19"}},{"id":"KA240206","nama":"PURNAMA ALNUR","category":"STAFF","role":"CHECKER","area":"REGULAR","schedule":{"6-28":"OFF","6-29":"S19","6-30":"S19","7-1":"S19","7-2":"S19","7-3":"S19","7-4":"S19-1","7-5":"OFF","7-6":"S13","7-7":"S13","7-8":"S13","7-9":"S13","7-10":"S13","7-11":"S13-1","7-12":"OFF","7-13":"S10","7-14":"S10","7-15":"S10","7-16":"S10","7-17":"S10-2","7-18":"S10-1","7-19":"OFF","7-20":"S04","7-21":"S03","7-22":"S03","7-23":"S03","7-24":"S03","7-25":"S03-1","7-26":"OFF","7-27":"S19","7-28":"S19","7-29":"S19","7-30":"S19","7-31":"S19"}},{"id":"KA240207","nama":"MUHAMMAD DEVA","category":"STAFF","role":"CHECKER","area":"REGULAR","schedule":{"6-28":"OFF","6-29":"S19","6-30":"S19","7-1":"S19","7-2":"S19","7-3":"S19","7-4":"S19-1","7-5":"OFF","7-6":"S13","7-7":"S13","7-8":"S13","7-9":"S13","7-10":"S13","7-11":"S13-1","7-12":"OFF","7-13":"S10","7-14":"S10","7-15":"S10","7-16":"S10","7-17":"S10-2","7-18":"S10-1","7-19":"OFF","7-20":"S04","7-21":"S03","7-22":"S03","7-23":"S03","7-24":"S03","7-25":"S03-1","7-26":"OFF","7-27":"S19","7-28":"S19","7-29":"S19","7-30":"S19","7-31":"S19"}},{"id":"KA240217","nama":"ROY HIDAYAH","category":"STAFF","role":"CHECKER","area":"REGULAR","schedule":{"6-28":"OFF","6-29":"S13","6-30":"S13","7-1":"S13","7-2":"S13","7-3":"S13","7-4":"S13-1","7-5":"OFF","7-6":"S10","7-7":"S10","7-8":"S10","7-9":"S10","7-10":"S10-2","7-11":"S10-1","7-12":"OFF","7-13":"S04","7-14":"S03","7-15":"S03","7-16":"S03","7-17":"S03","7-18":"S03-1","7-19":"OFF","7-20":"S19","7-21":"S19","7-22":"S19","7-23":"S19","7-24":"S19","7-25":"S19-1","7-26":"OFF","7-27":"S13","7-28":"S13","7-29":"S13","7-30":"S13","7-31":"S13"}},{"id":"KA240222","nama":"GILANG RAMADHAN","category":"STAFF","role":"CHECKER","area":"REGULAR","schedule":{"6-28":"OFF","6-29":"S13","6-30":"S13","7-1":"S13","7-2":"S13","7-3":"S13","7-4":"S13-1","7-5":"OFF","7-6":"S10","7-7":"S10","7-8":"S10","7-9":"S10","7-10":"S10-2","7-11":"S10-1","7-12":"OFF","7-13":"S04","7-14":"S03","7-15":"S03","7-16":"S03","7-17":"S03","7-18":"S03-1","7-19":"OFF","7-20":"S19","7-21":"S19","7-22":"S19","7-23":"S19","7-24":"S19","7-25":"S19-1","7-26":"OFF","7-27":"S13","7-28":"S13","7-29":"S13","7-30":"S13","7-31":"S13"}},{"id":"KA241133","nama":"ILHAM ZM","category":"STAFF","role":"CHECKER","area":"REGULAR","schedule":{"6-28":"OFF","6-29":"S13","6-30":"S13","7-1":"S13","7-2":"S13","7-3":"S13","7-4":"S13-1","7-5":"OFF","7-6":"S10","7-7":"S10","7-8":"S10","7-9":"S10","7-10":"S10-2","7-11":"S10-1","7-12":"OFF","7-13":"S04","7-14":"S03","7-15":"S03","7-16":"S03","7-17":"S03","7-18":"S03-1","7-19":"OFF","7-20":"S19","7-21":"S19","7-22":"S19","7-23":"S19","7-24":"S19","7-25":"S19-1","7-26":"OFF","7-27":"S13","7-28":"S13","7-29":"S13","7-30":"S13","7-31":"S13"}},{"id":"KA241031","nama":"RAFLI ALFANDI WIJAYA","category":"STAFF","role":"CHECKER","area":"REGULAR","schedule":{"6-28":"OFF","6-29":"S03","6-30":"S03","7-1":"S03","7-2":"S03","7-3":"S03","7-4":"S03-1","7-5":"OFF","7-6":"S19","7-7":"S19","7-8":"S19","7-9":"S19","7-10":"S19","7-11":"S19-1","7-12":"OFF","7-13":"S13","7-14":"S13","7-15":"S13","7-16":"S13","7-17":"S13","7-18":"S13-1","7-19":"OFF","7-20":"S10","7-21":"S10","7-22":"S10","7-23":"S10","7-24":"S10-2","7-25":"S10-1","7-26":"OFF","7-27":"S04","7-28":"S03","7-29":"S03","7-30":"S03","7-31":"S03"}},{"id":"KA240721","nama":"ADE PRIOGAN","category":"STAFF","role":"CHECKER","area":"REGULAR","schedule":{"6-28":"OFF","6-29":"S03","6-30":"S03","7-1":"S03","7-2":"S03","7-3":"S03","7-4":"S03-1","7-5":"OFF","7-6":"S19","7-7":"S19","7-8":"S19","7-9":"S19","7-10":"S19","7-11":"S19-1","7-12":"OFF","7-13":"S13","7-14":"S13","7-15":"S13","7-16":"S13","7-17":"S13","7-18":"S13-1","7-19":"OFF","7-20":"S10","7-21":"S10","7-22":"S10","7-23":"S10","7-24":"S10-2","7-25":"S10-1","7-26":"OFF","7-27":"S04","7-28":"S03","7-29":"S03","7-30":"S03","7-31":"S03"}},{"id":"KA261325","nama":"IRGI AFRIANSYAH","category":"STAFF","role":"CHECKER","area":"REGULAR","schedule":{"6-28":"OFF","6-29":"S03","6-30":"S03","7-1":"S03","7-2":"S03","7-3":"S03","7-4":"S03-1","7-5":"OFF","7-6":"S19","7-7":"S19","7-8":"S19","7-9":"S19","7-10":"S19","7-11":"S19-1","7-12":"OFF","7-13":"S13","7-14":"S13","7-15":"S13","7-16":"S13","7-17":"S13","7-18":"S13-1","7-19":"OFF","7-20":"S10","7-21":"S10","7-22":"S10","7-23":"S10","7-24":"S10-2","7-25":"S10-1","7-26":"OFF","7-27":"S04","7-28":"S03","7-29":"S03","7-30":"S03","7-31":"S03"}},{"id":"KA240123","nama":"WAWAN","category":"STAFF","role":"CHECKER","area":"REGULAR","schedule":{"6-28":"OFF","6-29":"S10","6-30":"S10","7-1":"S10","7-2":"S10","7-3":"S10-2","7-4":"S10-1","7-5":"OFF","7-6":"S04","7-7":"S03","7-8":"S03","7-9":"S03","7-10":"S03","7-11":"S03-1","7-12":"OFF","7-13":"S19","7-14":"S19","7-15":"S19","7-16":"S19","7-17":"S19","7-18":"S19-1","7-19":"OFF","7-20":"S13","7-21":"S13","7-22":"S13","7-23":"S13","7-24":"S13","7-25":"S13-1","7-26":"OFF","7-27":"S10","7-28":"S10","7-29":"S10","7-30":"S10","7-31":"S10-2"}},{"id":"KA220077","nama":"JOKO SAMUDRO","category":"STAFF","role":"CHECKER","area":"REGULAR","schedule":{"6-28":"OFF","6-29":"S10","6-30":"S10","7-1":"S10","7-2":"S10","7-3":"S10-2","7-4":"S10-1","7-5":"OFF","7-6":"S04","7-7":"S03","7-8":"S03","7-9":"S03","7-10":"S03","7-11":"S03-1","7-12":"OFF","7-13":"S19","7-14":"S19","7-15":"S19","7-16":"S19","7-17":"S19","7-18":"S19-1","7-19":"OFF","7-20":"S13","7-21":"S13","7-22":"S13","7-23":"S13","7-24":"S13","7-25":"S13-1","7-26":"OFF","7-27":"S10","7-28":"S10","7-29":"S10","7-30":"S10","7-31":"S10-2"}},{"id":"KA210165","nama":"IHWANUDIN","category":"STAFF","role":"CHECKER","area":"REGULAR","schedule":{"6-28":"OFF","6-29":"S10","6-30":"S10","7-1":"S10","7-2":"S10","7-3":"S10-2","7-4":"S10-1","7-5":"OFF","7-6":"S04","7-7":"S03","7-8":"S03","7-9":"S03","7-10":"S03","7-11":"S03-1","7-12":"OFF","7-13":"S19","7-14":"S19","7-15":"S19","7-16":"S19","7-17":"S19","7-18":"S19-1","7-19":"OFF","7-20":"S13","7-21":"S13","7-22":"S13","7-23":"S13","7-24":"S13","7-25":"S13-1","7-26":"OFF","7-27":"S10","7-28":"S10","7-29":"S10","7-30":"S10","7-31":"S10-2"}},{"id":"KA250516","nama":"MUHAMAD FAREL","category":"STAFF","role":"CHECKER","area":"REGULAR","schedule":{"6-28":"OFF","6-29":"S16","6-30":"S16","7-1":"S04","7-2":"S04","7-3":"S04","7-4":"S04-1","7-5":"OFF","7-6":"S02","7-7":"S02","7-8":"S02","7-9":"S02","7-10":"S02","7-11":"S02-1","7-12":"OFF","7-13":"S01","7-14":"S01","7-15":"S01","7-16":"S01","7-17":"S01-2","7-18":"S01-1","7-19":"OFF","7-20":"S04","7-21":"S04","7-22":"S04","7-23":"S04","7-24":"S04","7-25":"S04-1","7-26":"OFF","7-27":"S02","7-28":"S02","7-29":"S02","7-30":"S02","7-31":"S02"}},{"id":"KA240120","nama":"ARJUN PRASONI","category":"STAFF","role":"CHECKER","area":"REGULAR","schedule":{"6-28":"OFF","6-29":"S16","6-30":"S16","7-1":"S01","7-2":"S01","7-3":"S01-2","7-4":"S01-1","7-5":"OFF","7-6":"S04","7-7":"S04","7-8":"S04","7-9":"S04","7-10":"S04","7-11":"S04-1","7-12":"OFF","7-13":"S02","7-14":"S02","7-15":"S02","7-16":"S02","7-17":"S02","7-18":"S02-1","7-19":"OFF","7-20":"S01","7-21":"S01","7-22":"S01","7-23":"S01","7-24":"S01-2","7-25":"S01-1","7-26":"OFF","7-27":"S04","7-28":"S04","7-29":"S04","7-30":"S04","7-31":"S04"}},{"id":"KA250689","nama":"DAFFA RIFKIYANDI","category":"STAFF","role":"CHECKER","area":"REGULAR","schedule":{"6-28":"OFF","6-29":"S22","6-30":"S22","7-1":"S02","7-2":"S02","7-3":"S02","7-4":"S02-1","7-5":"OFF","7-6":"S01","7-7":"S01","7-8":"S01","7-9":"S01","7-10":"S01-2","7-11":"S01-1","7-12":"OFF","7-13":"S04","7-14":"S04","7-15":"S04","7-16":"S04","7-17":"S04","7-18":"S04-1","7-19":"OFF","7-20":"S02","7-21":"S02","7-22":"S02","7-23":"S02","7-24":"S02","7-25":"S02-1","7-26":"OFF","7-27":"S01","7-28":"S01","7-29":"S01","7-30":"S01","7-31":"S01-2"}},{"id":"KA251074","nama":"RAHADHIAN HERMAWAN","category":"STAFF","role":"CHECKER LINE","area":"SMK","schedule":{"6-28":"OFF","6-29":"S13","6-30":"S13","7-1":"S13","7-2":"S13","7-3":"S13","7-4":"S13-1","7-5":"OFF","7-6":"S13","7-7":"S13","7-8":"S13","7-9":"S13","7-10":"S13","7-11":"S13-1","7-12":"OFF","7-13":"S13","7-14":"S13","7-15":"S13","7-16":"S13","7-17":"S13","7-18":"S13-1","7-19":"OFF","7-20":"S13","7-21":"S13","7-22":"S13","7-23":"S13","7-24":"S13","7-25":"S13-1","7-26":"OFF","7-27":"S13","7-28":"S13","7-29":"S13","7-30":"S13","7-31":"S13"}},{"id":"KA250832","nama":"MUHAMMAD HAMDANI","category":"STAFF","role":"CHECKER LINE","area":"SMK","schedule":{"6-28":"OFF","6-29":"S01","6-30":"S01","7-1":"S01","7-2":"S01","7-3":"S01-2","7-4":"S01-1","7-5":"OFF","7-6":"S01","7-7":"S01","7-8":"S01","7-9":"S01","7-10":"S01-2","7-11":"S01-1","7-12":"OFF","7-13":"S01","7-14":"S01","7-15":"S01","7-16":"S01","7-17":"S01-2","7-18":"S01-1","7-19":"OFF","7-20":"S01","7-21":"S01","7-22":"S01","7-23":"S01","7-24":"S01-2","7-25":"S01-1","7-26":"OFF","7-27":"S01","7-28":"S01","7-29":"S01","7-30":"S01","7-31":"S01-2"}},{"id":"KA240108","nama":"ROBI AHMAD","category":"STAFF","role":"CHECKER LINE","area":"SMK","schedule":{"6-28":"OFF","6-29":"S04","6-30":"S04","7-1":"S04","7-2":"S04","7-3":"S04","7-4":"S04-1","7-5":"OFF","7-6":"S04","7-7":"S04","7-8":"S04","7-9":"S04","7-10":"S04","7-11":"S04-1","7-12":"OFF","7-13":"S04","7-14":"S04","7-15":"S04","7-16":"S04","7-17":"S04","7-18":"S04-1","7-19":"OFF","7-20":"S04","7-21":"S04","7-22":"S04","7-23":"S04","7-24":"S04","7-25":"S04-1","7-26":"OFF","7-27":"S04","7-28":"S04","7-29":"S04","7-30":"S04","7-31":"S04"}},{"id":"KA250728","nama":"RAFLI MAULANA","category":"STAFF","role":"CHECKER LINE","area":"SMK","schedule":{"6-28":"OFF","6-29":"S04","6-30":"S04","7-1":"S04","7-2":"S04","7-3":"S04","7-4":"S04-1","7-5":"OFF","7-6":"S04","7-7":"S04","7-8":"S04","7-9":"S04","7-10":"S04","7-11":"S04-1","7-12":"OFF","7-13":"S04","7-14":"S04","7-15":"S04","7-16":"S04","7-17":"S04","7-18":"S04-1","7-19":"OFF","7-20":"S04","7-21":"S04","7-22":"S04","7-23":"S04","7-24":"S04","7-25":"S04-1","7-26":"OFF","7-27":"S04","7-28":"S04","7-29":"S04","7-30":"S04","7-31":"S04"}},{"id":"KA251072","nama":"OGI SAPUTRA","category":"STAFF","role":"CHECKER LINE","area":"SEI","schedule":{"6-28":"OFF","6-29":"S16","6-30":"S16","7-1":"S16","7-2":"S16","7-3":"S16","7-4":"S16-1","7-5":"OFF","7-6":"S05","7-7":"S05","7-8":"S05","7-9":"S05","7-10":"S05-2","7-11":"S05-1","7-12":"OFF","7-13":"S16","7-14":"S16","7-15":"S16","7-16":"S16","7-17":"S16","7-18":"S16-1","7-19":"OFF","7-20":"S05","7-21":"S05","7-22":"S05","7-23":"S05","7-24":"S05-2","7-25":"S05-1","7-26":"OFF","7-27":"S16","7-28":"S16","7-29":"S16","7-30":"S16","7-31":"S16"}},{"id":"KA241226","nama":"MUHAMMAD ALIEF","category":"STAFF","role":"CHECKER LINE","area":"SEI","schedule":{"6-28":"OFF","6-29":"S16","6-30":"S16","7-1":"S16","7-2":"S16","7-3":"S16","7-4":"S16-1","7-5":"OFF","7-6":"S05","7-7":"S05","7-8":"S05","7-9":"S05","7-10":"S05-2","7-11":"S05-1","7-12":"OFF","7-13":"S16","7-14":"S16","7-15":"S16","7-16":"S16","7-17":"S16","7-18":"S16-1","7-19":"OFF","7-20":"S05","7-21":"S05","7-22":"S05","7-23":"S05","7-24":"S05-2","7-25":"S05-1","7-26":"OFF","7-27":"S16","7-28":"S16","7-29":"S16","7-30":"S16","7-31":"S16"}},{"id":"KA240119","nama":"DEDE SUPRIYATNO","category":"STAFF","role":"CHECKER LINE","area":"SEI","schedule":{"6-28":"OFF","6-29":"S05","6-30":"S05","7-1":"S05","7-2":"S05","7-3":"S05-2","7-4":"S05-1","7-5":"OFF","7-6":"S16","7-7":"S16","7-8":"S16","7-9":"S16","7-10":"S16","7-11":"S16-1","7-12":"OFF","7-13":"S05","7-14":"S05","7-15":"S05","7-16":"S05","7-17":"S05-2","7-18":"S05-1","7-19":"OFF","7-20":"S16","7-21":"S16","7-22":"S16","7-23":"S16","7-24":"S16","7-25":"S16-1","7-26":"OFF","7-27":"S05","7-28":"S05","7-29":"S05","7-30":"S05","7-31":"S05-2"}},{"id":"KA250687","nama":"GALANG DWI CAHYANA PUTRA","category":"STAFF","role":"CHECKER LINE","area":"SEI","schedule":{"6-28":"OFF","6-29":"S05","6-30":"S05","7-1":"S05","7-2":"S05","7-3":"S05-2","7-4":"S05-1","7-5":"OFF","7-6":"S16","7-7":"S16","7-8":"S16","7-9":"S16","7-10":"S16","7-11":"S16-1","7-12":"OFF","7-13":"S05","7-14":"S05","7-15":"S05","7-16":"S05","7-17":"S05-2","7-18":"S05-1","7-19":"OFF","7-20":"S16","7-21":"S16","7-22":"S16","7-23":"S16","7-24":"S16","7-25":"S16-1","7-26":"OFF","7-27":"S05","7-28":"S05","7-29":"S05","7-30":"S05","7-31":"S05-2"}},{"id":"KA250807","nama":"FACHRI HUSAINI","category":"STAFF","role":"CHECKER LINE","area":"SEI","schedule":{"6-28":"OFF","6-29":"S05","6-30":"S05","7-1":"S05","7-2":"S05","7-3":"S05-2","7-4":"S05-1","7-5":"OFF","7-6":"S16","7-7":"S16","7-8":"S16","7-9":"S16","7-10":"S16","7-11":"S16-1","7-12":"OFF","7-13":"S05","7-14":"S05","7-15":"S05","7-16":"S05","7-17":"S05-2","7-18":"S05-1","7-19":"OFF","7-20":"S16","7-21":"S16","7-22":"S16","7-23":"S16","7-24":"S16","7-25":"S16-1","7-26":"OFF","7-27":"S05","7-28":"S05","7-29":"S05","7-30":"S05","7-31":"S05-2"}},{"id":"KA252493","nama":"LUTFIAH NANDA PUTRI","category":"STAFF","role":"CHECKER LINE","area":"CHAGEE","schedule":{"6-28":"OFF","6-29":"S06","6-30":"S06","7-1":"S06","7-2":"S06","7-3":"S06-2","7-4":"S06-1","7-5":"OFF","7-6":"S06","7-7":"S06","7-8":"S06","7-9":"S06","7-10":"S06-2","7-11":"S06-1","7-12":"OFF","7-13":"S06","7-14":"S06","7-15":"S06","7-16":"S06","7-17":"S06-2","7-18":"S06-1","7-19":"OFF","7-20":"S06","7-21":"S06","7-22":"S06","7-23":"S06","7-24":"S06-2","7-25":"S06-1","7-26":"OFF","7-27":"S06","7-28":"S06","7-29":"S06","7-30":"S06","7-31":"S06-2"}},{"id":"KA250855","nama":"ZAINAL SUHADA","category":"STAFF","role":"PICKER","area":"CHAGEE","schedule":{"6-28":"OFF","6-29":"S03","6-30":"S03","7-1":"S03","7-2":"S03","7-3":"S03","7-4":"S03-1","7-5":"OFF","7-6":"S03","7-7":"S03","7-8":"S03","7-9":"S03","7-10":"S03","7-11":"S03-1","7-12":"OFF","7-13":"S03","7-14":"S03","7-15":"S03","7-16":"S03","7-17":"S03","7-18":"S03-1","7-19":"OFF","7-20":"S03","7-21":"S03","7-22":"S03","7-23":"S03","7-24":"S03","7-25":"S03-1","7-26":"OFF","7-27":"S03","7-28":"S03","7-29":"S03","7-30":"S03","7-31":"S03"}},{"id":"KA240113","nama":"SARYADI","category":"STAFF","role":"PICKER","area":"SMK","schedule":{"6-28":"OFF","6-29":"S16","6-30":"S16","7-1":"S04","7-2":"S04","7-3":"S04","7-4":"S04-1","7-5":"OFF","7-6":"S04","7-7":"S04","7-8":"S04","7-9":"S04","7-10":"S04","7-11":"S04-1","7-12":"OFF","7-13":"S04","7-14":"S04","7-15":"S04","7-16":"S04","7-17":"S04","7-18":"S04-1","7-19":"OFF","7-20":"S04","7-21":"S04","7-22":"S04","7-23":"S04","7-24":"S04","7-25":"S04-1","7-26":"OFF","7-27":"S04","7-28":"S04","7-29":"S04","7-30":"S04","7-31":"S04"}},{"id":"KA261324","nama":"IMMANUEL SIREGAR","category":"STAFF","role":"PICKER","area":"SMK","schedule":{"6-28":"OFF","6-29":"S04","6-30":"S04","7-1":"S04","7-2":"S04","7-3":"S04","7-4":"S04-1","7-5":"OFF","7-6":"S04","7-7":"S04","7-8":"S04","7-9":"S04","7-10":"S04","7-11":"S04-1","7-12":"OFF","7-13":"S04","7-14":"S04","7-15":"S04","7-16":"S04","7-17":"S04","7-18":"S04-1","7-19":"OFF","7-20":"S04","7-21":"S04","7-22":"S04","7-23":"S04","7-24":"S04","7-25":"S04-1","7-26":"OFF","7-27":"S04","7-28":"S04","7-29":"S04","7-30":"S04","7-31":"S04"}},{"id":"KA261326","nama":"MICHAEL ALEXANDER BUTAR BUTAR","category":"STAFF","role":"PICKER","area":"SMK","schedule":{"6-28":"OFF","6-29":"S04","6-30":"S04","7-1":"S04","7-2":"S04","7-3":"S04","7-4":"S04-1","7-5":"OFF","7-6":"S04","7-7":"S04","7-8":"S04","7-9":"S04","7-10":"S04","7-11":"S04-1","7-12":"OFF","7-13":"S04","7-14":"S04","7-15":"S04","7-16":"S04","7-17":"S04","7-18":"S04-1","7-19":"OFF","7-20":"S04","7-21":"S04","7-22":"S04","7-23":"S04","7-24":"S04","7-25":"S04-1","7-26":"OFF","7-27":"S04","7-28":"S04","7-29":"S04","7-30":"S04","7-31":"S04"}},{"id":"KA261322","nama":"ASEF FAUZI","category":"STAFF","role":"PICKER","area":"SMK","schedule":{"6-28":"OFF","6-29":"S04","6-30":"S04","7-1":"S04","7-2":"S04","7-3":"S04","7-4":"S04-1","7-5":"OFF","7-6":"S04","7-7":"S04","7-8":"S04","7-9":"S04","7-10":"S04","7-11":"S04-1","7-12":"OFF","7-13":"S04","7-14":"S04","7-15":"S04","7-16":"S04","7-17":"S04","7-18":"S04-1","7-19":"OFF","7-20":"S04","7-21":"S04","7-22":"S04","7-23":"S04","7-24":"S04","7-25":"S04-1","7-26":"OFF","7-27":"S04","7-28":"S04","7-29":"S04","7-30":"S04","7-31":"S04"}},{"id":"KA252403","nama":"JORGI ALWINTO IRAWAN","category":"STAFF","role":"PICKER","area":"SMK","schedule":{"6-28":"OFF","6-29":"S04","6-30":"S04","7-1":"S04","7-2":"S04","7-3":"S04","7-4":"S04-1","7-5":"OFF","7-6":"S04","7-7":"S04","7-8":"S04","7-9":"S04","7-10":"S04","7-11":"S04-1","7-12":"OFF","7-13":"S04","7-14":"S04","7-15":"S04","7-16":"S04","7-17":"S04","7-18":"S04-1","7-19":"OFF","7-20":"S04","7-21":"S04","7-22":"S04","7-23":"S04","7-24":"S04","7-25":"S04-1","7-26":"OFF","7-27":"S04","7-28":"S04","7-29":"S04","7-30":"S04","7-31":"S04"}},{"id":"KA260261","nama":"FAJAR MAULANA","category":"STAFF","role":"PICKER","area":"SMK","schedule":{"6-28":"OFF","6-29":"S04","6-30":"S04","7-1":"S04","7-2":"S04","7-3":"S04","7-4":"S04-1","7-5":"OFF","7-6":"S04","7-7":"S04","7-8":"S04","7-9":"S04","7-10":"S04","7-11":"S04-1","7-12":"OFF","7-13":"S04","7-14":"S04","7-15":"S04","7-16":"S04","7-17":"S04","7-18":"S04-1","7-19":"OFF","7-20":"S04","7-21":"S04","7-22":"S04","7-23":"S04","7-24":"S04","7-25":"S04-1","7-26":"OFF","7-27":"S04","7-28":"S04","7-29":"S04","7-30":"S04","7-31":"S04"}},{"id":"KA251025","nama":"ARDHAN HAFID","category":"STAFF","role":"PICKER","area":"SMK","schedule":{"6-28":"OFF","6-29":"S04","6-30":"S04","7-1":"S04","7-2":"S04","7-3":"S04","7-4":"S04-1","7-5":"OFF","7-6":"S03","7-7":"S03","7-8":"S03","7-9":"S03","7-10":"S03","7-11":"S03-1","7-12":"OFF","7-13":"S04","7-14":"S04","7-15":"S04","7-16":"S04","7-17":"S04","7-18":"S04-1","7-19":"OFF","7-20":"S03","7-21":"S03","7-22":"S03","7-23":"S03","7-24":"S03","7-25":"S03-1","7-26":"OFF","7-27":"S04","7-28":"S04","7-29":"S04","7-30":"S04","7-31":"S04"}},{"id":"KA251030","nama":"FADLIANA YURI PRATAMA","category":"STAFF","role":"PICKER","area":"SEI","schedule":{"6-28":"OFF","6-29":"S04","6-30":"S04","7-1":"S04","7-2":"S04","7-3":"S04","7-4":"S04-1","7-5":"OFF","7-6":"S04","7-7":"S04","7-8":"S04","7-9":"S04","7-10":"S04","7-11":"S04-1","7-12":"OFF","7-13":"S04","7-14":"S04","7-15":"S04","7-16":"S04","7-17":"S04","7-18":"S04-1","7-19":"OFF","7-20":"S04","7-21":"S04","7-22":"S04","7-23":"S04","7-24":"S04","7-25":"S04-1","7-26":"OFF","7-27":"S04","7-28":"S04","7-29":"S04","7-30":"S04","7-31":"S04"}},{"id":"KA251057","nama":"ARI DARMAWAN","category":"STAFF","role":"PICKER","area":"SEI","schedule":{"6-28":"OFF","6-29":"S04","6-30":"S04","7-1":"S04","7-2":"S04","7-3":"S04","7-4":"S04-1","7-5":"OFF","7-6":"S04","7-7":"S04","7-8":"S04","7-9":"S04","7-10":"S04","7-11":"S04-1","7-12":"OFF","7-13":"S04","7-14":"S04","7-15":"S04","7-16":"S04","7-17":"S04","7-18":"S04-1","7-19":"OFF","7-20":"S04","7-21":"S04","7-22":"S04","7-23":"S04","7-24":"S04","7-25":"S04-1","7-26":"OFF","7-27":"S04","7-28":"S04","7-29":"S04","7-30":"S04","7-31":"S04"}},{"id":"KA251058","nama":"BAGAS SENA PAMBUDI","category":"STAFF","role":"PICKER","area":"SEI","schedule":{"6-28":"OFF","6-29":"S04","6-30":"S04","7-1":"S04","7-2":"S04","7-3":"S04","7-4":"S04-1","7-5":"OFF","7-6":"S04","7-7":"S04","7-8":"S04","7-9":"S04","7-10":"S04","7-11":"S04-1","7-12":"OFF","7-13":"S04","7-14":"S04","7-15":"S04","7-16":"S04","7-17":"S04","7-18":"S04-1","7-19":"OFF","7-20":"S04","7-21":"S04","7-22":"S04","7-23":"S04","7-24":"S04","7-25":"S04-1","7-26":"OFF","7-27":"S04","7-28":"S04","7-29":"S04","7-30":"S04","7-31":"S04"}},{"id":"KA251252","nama":"SUKENDY","category":"STAFF","role":"PICKER","area":"SEI","schedule":{"6-28":"OFF","6-29":"S04","6-30":"S04","7-1":"S04","7-2":"S04","7-3":"S04","7-4":"S04-1","7-5":"OFF","7-6":"S04","7-7":"S04","7-8":"S04","7-9":"S04","7-10":"S04","7-11":"S04-1","7-12":"OFF","7-13":"S04","7-14":"S04","7-15":"S04","7-16":"S04","7-17":"S04","7-18":"S04-1","7-19":"OFF","7-20":"S04","7-21":"S04","7-22":"S04","7-23":"S04","7-24":"S04","7-25":"S04-1","7-26":"OFF","7-27":"S04","7-28":"S04","7-29":"S04","7-30":"S04","7-31":"S04"}},{"id":"KA251069","nama":"MUHAMMAD IZZUDDIEN AL-FATHIN","category":"STAFF","role":"PICKER","area":"SEI","schedule":{"6-28":"OFF","6-29":"S04","6-30":"S04","7-1":"S04","7-2":"S04","7-3":"S04","7-4":"S04-1","7-5":"OFF","7-6":"S04","7-7":"S04","7-8":"S04","7-9":"S04","7-10":"S04","7-11":"S04-1","7-12":"OFF","7-13":"S04","7-14":"S04","7-15":"S04","7-16":"S04","7-17":"S04","7-18":"S04-1","7-19":"OFF","7-20":"S04","7-21":"S04","7-22":"S04","7-23":"S04","7-24":"S04","7-25":"S04-1","7-26":"OFF","7-27":"S04","7-28":"S04","7-29":"S04","7-30":"S04","7-31":"S04"}},{"id":"KA250689","nama":"DAFFA RIFKIYANDI","category":"STAFF","role":"PICKER","area":"SEI","schedule":{"6-28":"OFF","6-29":"S04","6-30":"S04","7-1":"S04","7-2":"S04","7-3":"S04","7-4":"S04-1","7-5":"OFF","7-6":"S04","7-7":"S04","7-8":"S04","7-9":"S04","7-10":"S04","7-11":"S04-1","7-12":"OFF","7-13":"S04","7-14":"S04","7-15":"S04","7-16":"S04","7-17":"S04","7-18":"S04-1","7-19":"OFF","7-20":"S04","7-21":"S04","7-22":"S04","7-23":"S04","7-24":"S04","7-25":"S04-1","7-26":"OFF","7-27":"S04","7-28":"S04","7-29":"S04","7-30":"S04","7-31":"S04"}},{"id":"KA250901","nama":"ADIP PRATAMA","category":"STAFF","role":"PICKER","area":"SEI","schedule":{"6-28":"OFF","6-29":"S04","6-30":"S04","7-1":"S04","7-2":"S04","7-3":"S04","7-4":"S04-1","7-5":"OFF","7-6":"S04","7-7":"S04","7-8":"S04","7-9":"S04","7-10":"S04","7-11":"S04-1","7-12":"OFF","7-13":"S04","7-14":"S04","7-15":"S04","7-16":"S04","7-17":"S04","7-18":"S04-1","7-19":"OFF","7-20":"S04","7-21":"S04","7-22":"S04","7-23":"S04","7-24":"S04","7-25":"S04-1","7-26":"OFF","7-27":"S04","7-28":"S04","7-29":"S04","7-30":"S04","7-31":"S04"}},{"id":"KA240606","nama":"JAMALUDIN YAHYA","category":"STAFF","role":"PICKER","area":"CIMORY","schedule":{"6-28":"S22","6-29":"S22","6-30":"S22","7-1":"S22","7-2":"S22","7-3":"S22-1","7-4":"OFF","7-5":"S22","7-6":"S22","7-7":"S22","7-8":"S22","7-9":"S22","7-10":"S22-1","7-11":"OFF","7-12":"S22","7-13":"S22","7-14":"S22","7-15":"S22","7-16":"S22","7-17":"S22-1","7-18":"OFF","7-19":"S22","7-20":"S22","7-21":"S22","7-22":"S22","7-23":"S22","7-24":"S22-1","7-25":"OFF","7-26":"S22","7-27":"S22","7-28":"S22","7-29":"S22","7-30":"S22","7-31":"S22"}},{"id":"KA250915","nama":"LUTFI EFRIANSYAH","category":"STAFF","role":"PICKER","area":"CIMORY","schedule":{"6-28":"S22","6-29":"S22","6-30":"S22","7-1":"S22","7-2":"S22","7-3":"S22-1","7-4":"OFF","7-5":"S22","7-6":"S22","7-7":"S22","7-8":"S22","7-9":"S22","7-10":"S22-1","7-11":"OFF","7-12":"S22","7-13":"S22","7-14":"S22","7-15":"S22","7-16":"S22","7-17":"S22-1","7-18":"OFF","7-19":"S22","7-20":"S22","7-21":"S22","7-22":"S22","7-23":"S22","7-24":"S22-1","7-25":"OFF","7-26":"S22","7-27":"S22","7-28":"S22","7-29":"S22","7-30":"S22","7-31":"S22"}},{"id":"KA240125","nama":"ALFAN RIZKY","category":"STAFF","role":"LETDOWN ASSEMBLY","area":"SMK","schedule":{"6-28":"S19","6-29":"S19","6-30":"S19","7-1":"S19","7-2":"S19","7-3":"S19-1","7-4":"OFF","7-5":"S19","7-6":"S19","7-7":"S19","7-8":"S19","7-9":"S19","7-10":"S19-1","7-11":"OFF","7-12":"S19","7-13":"S19","7-14":"S19","7-15":"S19","7-16":"S19","7-17":"S19-1","7-18":"OFF","7-19":"S19","7-20":"S19","7-21":"S19","7-22":"S19","7-23":"S19","7-24":"S19-1","7-25":"OFF","7-26":"S19","7-27":"S19","7-28":"S19","7-29":"S19","7-30":"S19","7-31":"S19-1"}},{"id":"KA240130","nama":"SAFWIDIN","category":"STAFF","role":"CHECKER LINE","area":"GROUP B","schedule":{"6-28":"OFF","6-29":"S02","6-30":"S02","7-1":"S02","7-2":"S02","7-3":"S02","7-4":"S02-1","7-5":"OFF","7-6":"S02","7-7":"S02","7-8":"S02","7-9":"S02","7-10":"S02","7-11":"S02-1","7-12":"OFF","7-13":"S02","7-14":"S02","7-15":"S02","7-16":"S02","7-17":"S02","7-18":"S02-1","7-19":"OFF","7-20":"S02","7-21":"S02","7-22":"S02","7-23":"S02","7-24":"S02","7-25":"S02-1","7-26":"OFF","7-27":"S02","7-28":"S02","7-29":"S02","7-30":"S02","7-31":"S02"}},{"id":"KA250742","nama":"HADORI","category":"STAFF","role":"CHECKER LINE","area":"GROUP B","schedule":{"6-28":"OFF","6-29":"S02","6-30":"S02","7-1":"S02","7-2":"S02","7-3":"S02","7-4":"S02-1","7-5":"OFF","7-6":"S02","7-7":"S02","7-8":"S02","7-9":"S02","7-10":"S02","7-11":"S02-1","7-12":"OFF","7-13":"S02","7-14":"S02","7-15":"S02","7-16":"S02","7-17":"S02","7-18":"S02-1","7-19":"OFF","7-20":"S02","7-21":"S02","7-22":"S02","7-23":"S02","7-24":"S02","7-25":"S02-1","7-26":"OFF","7-27":"S02","7-28":"S02","7-29":"S02","7-30":"S02","7-31":"S02"}},{"id":"KA240604","nama":"PANJI KESTOWO","category":"STAFF","role":"CHECKER LINE","area":"GROUP B","schedule":{"6-28":"OFF","6-29":"S02","6-30":"S02","7-1":"S02","7-2":"S02","7-3":"S02","7-4":"S02-1","7-5":"OFF","7-6":"S02","7-7":"S02","7-8":"S02","7-9":"S02","7-10":"S02","7-11":"S02-1","7-12":"OFF","7-13":"S02","7-14":"S02","7-15":"S02","7-16":"S02","7-17":"S02","7-18":"S02-1","7-19":"OFF","7-20":"S02","7-21":"S02","7-22":"S02","7-23":"S02","7-24":"S02","7-25":"S02-1","7-26":"OFF","7-27":"S02","7-28":"S02","7-29":"S02","7-30":"S02","7-31":"S02"}},{"id":"KA252492","nama":"PRANSISKA PRATAMA","category":"STAFF","role":"CHECKER LINE","area":"GROUP B","schedule":{"6-28":"OFF","6-29":"S02","6-30":"S02","7-1":"S02","7-2":"S02","7-3":"S02","7-4":"S02-1","7-5":"OFF","7-6":"S02","7-7":"S02","7-8":"S02","7-9":"S02","7-10":"S02","7-11":"S02-1","7-12":"OFF","7-13":"S02","7-14":"S02","7-15":"S02","7-16":"S02","7-17":"S02","7-18":"S02-1","7-19":"OFF","7-20":"S02","7-21":"S02","7-22":"S02","7-23":"S02","7-24":"S02","7-25":"S02-1","7-26":"OFF","7-27":"S02","7-28":"S02","7-29":"S02","7-30":"S02","7-31":"S02"}},{"id":"KA252450","nama":"YUSUF WAHYUDIN AHMAD","category":"STAFF","role":"PICKER","area":"GROUP B","schedule":{"6-28":"OFF","6-29":"S02","6-30":"S02","7-1":"S02","7-2":"S02","7-3":"S02","7-4":"S02-1","7-5":"OFF","7-6":"S13","7-7":"S13","7-8":"S13","7-9":"S13","7-10":"S13","7-11":"S13-1","7-12":"OFF","7-13":"S02","7-14":"S02","7-15":"S02","7-16":"S02","7-17":"S02","7-18":"S02-1","7-19":"OFF","7-20":"S13","7-21":"S13","7-22":"S13","7-23":"S13","7-24":"S13","7-25":"S13-1","7-26":"OFF","7-27":"S02","7-28":"S02","7-29":"S02","7-30":"S02","7-31":"S02"}},{"id":"KA250909","nama":"DEWA PUTRA AL'ADL","category":"STAFF","role":"PICKER","area":"GROUP B","schedule":{"6-28":"OFF","6-29":"S02","6-30":"S02","7-1":"S02","7-2":"S02","7-3":"S02","7-4":"S02-1","7-5":"OFF","7-6":"S13","7-7":"S13","7-8":"S13","7-9":"S13","7-10":"S13","7-11":"S13-1","7-12":"OFF","7-13":"S02","7-14":"S02","7-15":"S02","7-16":"S02","7-17":"S02","7-18":"S02-1","7-19":"OFF","7-20":"S13","7-21":"S13","7-22":"S13","7-23":"S13","7-24":"S13","7-25":"S13-1","7-26":"OFF","7-27":"S02","7-28":"S02","7-29":"S02","7-30":"S02","7-31":"S02"}},{"id":"KA252494","nama":"KIKIT MAN AFIF NASTANGINU","category":"STAFF","role":"PICKER","area":"GROUP B","schedule":{"6-28":"OFF","6-29":"S02","6-30":"S02","7-1":"S02","7-2":"S02","7-3":"S02","7-4":"S02-1","7-5":"OFF","7-6":"S13","7-7":"S13","7-8":"S13","7-9":"S13","7-10":"S13","7-11":"S13-1","7-12":"OFF","7-13":"S02","7-14":"S02","7-15":"S02","7-16":"S02","7-17":"S02","7-18":"S02-1","7-19":"OFF","7-20":"S13","7-21":"S13","7-22":"S13","7-23":"S13","7-24":"S13","7-25":"S13-1","7-26":"OFF","7-27":"S02","7-28":"S02","7-29":"S02","7-30":"S02","7-31":"S02"}},{"id":"KA251070","nama":"NANDAR SUGANDA","category":"STAFF","role":"PICKER","area":"GROUP B","schedule":{"6-28":"OFF","6-29":"S13","6-30":"S13","7-1":"S13","7-2":"S13","7-3":"S13","7-4":"S13-1","7-5":"OFF","7-6":"S02","7-7":"S02","7-8":"S02","7-9":"S02","7-10":"S02","7-11":"S02-1","7-12":"OFF","7-13":"S13","7-14":"S13","7-15":"S13","7-16":"S13","7-17":"S13","7-18":"S13-1","7-19":"OFF","7-20":"S02","7-21":"S02","7-22":"S02","7-23":"S02","7-24":"S02","7-25":"S02-1","7-26":"OFF","7-27":"S13","7-28":"S13","7-29":"S13","7-30":"S13","7-31":"S13"}},{"id":"KA260331","nama":"MARIO SYAILENDRA PRATAMA","category":"STAFF","role":"PICKER","area":"GROUP B","schedule":{"6-28":"OFF","6-29":"S13","6-30":"S13","7-1":"S13","7-2":"S13","7-3":"S13","7-4":"S13-1","7-5":"OFF","7-6":"S02","7-7":"S02","7-8":"S02","7-9":"S02","7-10":"S02","7-11":"S02-1","7-12":"OFF","7-13":"S13","7-14":"S13","7-15":"S13","7-16":"S13","7-17":"S13","7-18":"S13-1","7-19":"OFF","7-20":"S02","7-21":"S02","7-22":"S02","7-23":"S02","7-24":"S02","7-25":"S02-1","7-26":"OFF","7-27":"S13","7-28":"S13","7-29":"S13","7-30":"S13","7-31":"S13"}},{"id":"KA240717","nama":"ENDANG PURNAMA","category":"STAFF","role":"CHECKER LINE","area":"GROUP C","schedule":{"6-28":"OFF","6-29":"S22","6-30":"S22","7-1":"S22","7-2":"S22","7-3":"S22","7-4":"S22-1","7-5":"OFF","7-6":"S22","7-7":"S22","7-8":"S22","7-9":"S22","7-10":"S22","7-11":"S22-1","7-12":"OFF","7-13":"S22","7-14":"S22","7-15":"S22","7-16":"S22","7-17":"S22","7-18":"S22-1","7-19":"OFF","7-20":"S22","7-21":"S22","7-22":"S22","7-23":"S22","7-24":"S22","7-25":"S22-1","7-26":"OFF","7-27":"S22","7-28":"S22","7-29":"S22","7-30":"S22","7-31":"S22"}},{"id":"KA240614","nama":"RIZKI MAULANA","category":"STAFF","role":"CHECKER LINE","area":"GROUP C","schedule":{"6-28":"OFF","6-29":"S22","6-30":"S22","7-1":"S22","7-2":"S22","7-3":"S22","7-4":"S22-1","7-5":"OFF","7-6":"S22","7-7":"S22","7-8":"S22","7-9":"S22","7-10":"S22","7-11":"S22-1","7-12":"OFF","7-13":"S22","7-14":"S22","7-15":"S22","7-16":"S22","7-17":"S22","7-18":"S22-1","7-19":"OFF","7-20":"S22","7-21":"S22","7-22":"S22","7-23":"S22","7-24":"S22","7-25":"S22-1","7-26":"OFF","7-27":"S22","7-28":"S22","7-29":"S22","7-30":"S22","7-31":"S22"}},{"id":"KA240163","nama":"WAHYU WIJATMOKO","category":"STAFF","role":"CHECKER LINE","area":"GROUP C","schedule":{"6-28":"OFF","6-29":"S22","6-30":"S22","7-1":"S22","7-2":"S22","7-3":"S22","7-4":"S22-1","7-5":"OFF","7-6":"S22","7-7":"S22","7-8":"S22","7-9":"S22","7-10":"S22","7-11":"S22-1","7-12":"OFF","7-13":"S22","7-14":"S22","7-15":"S22","7-16":"S22","7-17":"S22","7-18":"S22-1","7-19":"OFF","7-20":"S22","7-21":"S22","7-22":"S22","7-23":"S22","7-24":"S22","7-25":"S22-1","7-26":"OFF","7-27":"S22","7-28":"S22","7-29":"S22","7-30":"S22","7-31":"S22"}},{"id":"KA240716","nama":"SAHRUL GUNAWAN","category":"STAFF","role":"PICKER","area":"GROUP C","schedule":{"6-28":"OFF","6-29":"S20","6-30":"S20","7-1":"S20","7-2":"S20","7-3":"S20","7-4":"S20-1","7-5":"OFF","7-6":"S20","7-7":"S20","7-8":"S20","7-9":"S20","7-10":"S20","7-11":"S20-1","7-12":"OFF","7-13":"S20","7-14":"S20","7-15":"S20","7-16":"S20","7-17":"S20","7-18":"S20-1","7-19":"OFF","7-20":"S20","7-21":"S20","7-22":"S20","7-23":"S20","7-24":"S20","7-25":"S20-1","7-26":"OFF","7-27":"S20","7-28":"S20","7-29":"S20","7-30":"S20","7-31":"S20"}},{"id":"KA241057","nama":"HAFISH ANDIKA WIJAYA","category":"STAFF","role":"PICKER","area":"GROUP C","schedule":{"6-28":"OFF","6-29":"S20","6-30":"S20","7-1":"S20","7-2":"S20","7-3":"S20","7-4":"S20-1","7-5":"OFF","7-6":"S20","7-7":"S20","7-8":"S20","7-9":"S20","7-10":"S20","7-11":"S20-1","7-12":"OFF","7-13":"S20","7-14":"S20","7-15":"S20","7-16":"S20","7-17":"S20","7-18":"S20-1","7-19":"OFF","7-20":"S20","7-21":"S20","7-22":"S20","7-23":"S20","7-24":"S20","7-25":"S20-1","7-26":"OFF","7-27":"S20","7-28":"S20","7-29":"S20","7-30":"S20","7-31":"S20"}},{"id":"KA250907","nama":"CAHYUDI","category":"STAFF","role":"PICKER","area":"GROUP C","schedule":{"6-28":"OFF","6-29":"S20","6-30":"S20","7-1":"S20","7-2":"S20","7-3":"S20","7-4":"S20-1","7-5":"OFF","7-6":"S20","7-7":"S20","7-8":"S20","7-9":"S20","7-10":"S20","7-11":"S20-1","7-12":"OFF","7-13":"S20","7-14":"S20","7-15":"S20","7-16":"S20","7-17":"S20","7-18":"S20-1","7-19":"OFF","7-20":"S20","7-21":"S20","7-22":"S20","7-23":"S20","7-24":"S20","7-25":"S20-1","7-26":"OFF","7-27":"S20","7-28":"S20","7-29":"S20","7-30":"S20","7-31":"S20"}},{"id":"KA251065","nama":"KHOTIBUL UMAR","category":"STAFF","role":"PICKER","area":"GROUP C","schedule":{"6-28":"OFF","6-29":"S20","6-30":"S20","7-1":"S20","7-2":"S20","7-3":"S20","7-4":"S20-1","7-5":"OFF","7-6":"S20","7-7":"S20","7-8":"S20","7-9":"S20","7-10":"S20","7-11":"S20-1","7-12":"OFF","7-13":"S20","7-14":"S20","7-15":"S20","7-16":"S20","7-17":"S20","7-18":"S20-1","7-19":"OFF","7-20":"S20","7-21":"S20","7-22":"S20","7-23":"S20","7-24":"S20","7-25":"S20-1","7-26":"OFF","7-27":"S20","7-28":"S20","7-29":"S20","7-30":"S20","7-31":"S20"}},{"id":"KA260534","nama":"DENI NUR CAHYONO","category":"STAFF","role":"LOADER","area":"REGULAR","schedule":{"6-28":"OFF","6-29":"S10","6-30":"S10","7-1":"S02","7-2":"S02","7-3":"S02","7-4":"S02-1","7-5":"OFF","7-6":"S01","7-7":"S01","7-8":"S01","7-9":"S01","7-10":"S01-2","7-11":"S01-1","7-12":"OFF","7-13":"S02","7-14":"S02","7-15":"S02","7-16":"S02","7-17":"S02","7-18":"S02-1","7-19":"OFF","7-20":"S01","7-21":"S01","7-22":"S01","7-23":"S01","7-24":"S01-2","7-25":"S01-1","7-26":"OFF","7-27":"S02","7-28":"S02","7-29":"S02","7-30":"S02","7-31":"S02"}},{"id":"KA260537","nama":"SAEPUL ROHMAN","category":"STAFF","role":"LOADER","area":"REGULAR","schedule":{"6-28":"OFF","6-29":"S01","6-30":"S01","7-1":"S01","7-2":"S01","7-3":"S01-2","7-4":"S01-1","7-5":"OFF","7-6":"S02","7-7":"S02","7-8":"S02","7-9":"S02","7-10":"S02","7-11":"S02-1","7-12":"OFF","7-13":"S01","7-14":"S01","7-15":"S01","7-16":"S01","7-17":"S01-2","7-18":"S01-1","7-19":"OFF","7-20":"S02","7-21":"S02","7-22":"S02","7-23":"S02","7-24":"S02","7-25":"S02-1","7-26":"OFF","7-27":"S01","7-28":"S01","7-29":"S01","7-30":"S01","7-31":"S01-2"}},{"id":"KA220066","nama":"KATRIN KUMALASARI","category":"STAFF","role":"ADMIN RISK CONTROL","area":"OVERALL","schedule":{"6-28":"OFF","6-29":"S01","6-30":"S01","7-1":"S01","7-2":"S01","7-3":"S01-2","7-4":"S01-1","7-5":"OFF","7-6":"S01","7-7":"S01","7-8":"S01","7-9":"S01","7-10":"S01-2","7-11":"S01-1","7-12":"OFF","7-13":"S01","7-14":"S01","7-15":"S01","7-16":"S01","7-17":"S01-2","7-18":"S01-1","7-19":"OFF","7-20":"S01","7-21":"S01","7-22":"S01","7-23":"S01","7-24":"S01-2","7-25":"S01-1","7-26":"OFF","7-27":"S01","7-28":"S01","7-29":"S01","7-30":"S01","7-31":"S01-2"}},{"id":"KA250652","nama":"MOHAMAD IHSAN DJAMIL","category":"STAFF","role":"ADMIN RISK CONTROL","area":"OVERALL","schedule":{"6-28":"OFF","6-29":"S13","6-30":"S13","7-1":"S13","7-2":"S13","7-3":"S13","7-4":"S13-1","7-5":"OFF","7-6":"S04","7-7":"S04","7-8":"S04","7-9":"S04","7-10":"S04","7-11":"S08-1","7-12":"OFF","7-13":"S02","7-14":"S02","7-15":"S02","7-16":"S02","7-17":"S25","7-18":"S02-1","7-19":"OFF","7-20":"S13","7-21":"S13","7-22":"S13","7-23":"S13","7-24":"S13","7-25":"S13-1","7-26":"OFF","7-27":"S04","7-28":"S04","7-29":"S04","7-30":"S04","7-31":"S04"}},{"id":"KA240640","nama":"DIFA NURFADILLAH GHOZALI","category":"STAFF","role":"ADMIN RISK CONTROL","area":"OVERALL","schedule":{"6-28":"OFF","6-29":"S04","6-30":"S04","7-1":"S04","7-2":"S04","7-3":"S04","7-4":"S08-1","7-5":"OFF","7-6":"S02","7-7":"S02","7-8":"S02","7-9":"S02","7-10":"S25","7-11":"S02-1","7-12":"OFF","7-13":"S13","7-14":"S13","7-15":"S13","7-16":"S13","7-17":"S13","7-18":"S13-1","7-19":"OFF","7-20":"S04","7-21":"S04","7-22":"S04","7-23":"S04","7-24":"S04","7-25":"S08-1","7-26":"OFF","7-27":"S02","7-28":"S02","7-29":"S02","7-30":"S02","7-31":"S25"}},{"id":"KA252480","nama":"ADELIA DESIANI SAVITRI","category":"STAFF","role":"ADMIN RISK CONTROL","area":"OVERALL","schedule":{"6-28":"OFF","6-29":"S02","6-30":"S02","7-1":"S02","7-2":"S02","7-3":"S25","7-4":"S02-1","7-5":"OFF","7-6":"S13","7-7":"S13","7-8":"S13","7-9":"S13","7-10":"S13","7-11":"S13-1","7-12":"OFF","7-13":"S04","7-14":"S04","7-15":"S04","7-16":"S04","7-17":"S04","7-18":"S08-1","7-19":"OFF","7-20":"S02","7-21":"S02","7-22":"S02","7-23":"S02","7-24":"S25","7-25":"S02-1","7-26":"OFF","7-27":"S13","7-28":"S13","7-29":"S13","7-30":"S13","7-31":"S13"}},{"id":"KA250734","nama":"BAROKAH SUSILO MULYO","category":"STAFF","role":"INVENTORY CONTROL","area":"REGULAR","schedule":{"6-28":"OFF","6-29":"S02","6-30":"S02","7-1":"S02","7-2":"S02","7-3":"S02","7-4":"S02-1","7-5":"OFF","7-6":"S01","7-7":"S01","7-8":"S01","7-9":"S01","7-10":"S01-2","7-11":"S01-1","7-12":"OFF","7-13":"S04","7-14":"S04","7-15":"S04","7-16":"S04","7-17":"S04","7-18":"S04-1","7-19":"OFF","7-20":"S19","7-21":"S19","7-22":"S19","7-23":"S19","7-24":"S19","7-25":"S19-1","7-26":"OFF","7-27":"S02","7-28":"S02","7-29":"S02","7-30":"S02","7-31":"S02"}},{"id":"KA250681","nama":"MUHAMMAD RAKHA HABIBILAH","category":"STAFF","role":"INVENTORY CONTROL","area":"REGULAR","schedule":{"6-28":"OFF","6-29":"S19","6-30":"S19","7-1":"S19","7-2":"S19","7-3":"S19","7-4":"S19-1","7-5":"OFF","7-6":"S02","7-7":"S02","7-8":"S02","7-9":"S02","7-10":"S02","7-11":"S02-1","7-12":"OFF","7-13":"S01","7-14":"S01","7-15":"S01","7-16":"S01","7-17":"S01-2","7-18":"S01-1","7-19":"OFF","7-20":"S04","7-21":"S04","7-22":"S04","7-23":"S04","7-24":"S04","7-25":"S04-1","7-26":"OFF","7-27":"S19","7-28":"S19","7-29":"S19","7-30":"S19","7-31":"S19"}},{"id":"KA250745","nama":"IHSAN TSANI BAHRUL ULUM","category":"STAFF","role":"INVENTORY CONTROL","area":"REGULAR","schedule":{"6-28":"OFF","6-29":"S01","6-30":"S01","7-1":"S01","7-2":"S01","7-3":"S01-2","7-4":"S01-1","7-5":"OFF","7-6":"S04","7-7":"S04","7-8":"S04","7-9":"S04","7-10":"S04","7-11":"S04-1","7-12":"OFF","7-13":"S19","7-14":"S19","7-15":"S19","7-16":"S19","7-17":"S19","7-18":"S19-1","7-19":"OFF","7-20":"S02","7-21":"S02","7-22":"S02","7-23":"S02","7-24":"S02","7-25":"S02-1","7-26":"OFF","7-27":"S01","7-28":"S01","7-29":"S01","7-30":"S01","7-31":"S01-2"}},{"id":"KA240859","nama":"IKHSAN FAIZ SETIAWAN","category":"STAFF","role":"INVENTORY CONTROL","area":"REGULAR","schedule":{"6-28":"OFF","6-29":"S04","6-30":"S04","7-1":"S04","7-2":"S04","7-3":"S04","7-4":"S04-1","7-5":"OFF","7-6":"S19","7-7":"S19","7-8":"S19","7-9":"S19","7-10":"S19","7-11":"S19-1","7-12":"OFF","7-13":"S02","7-14":"S02","7-15":"S02","7-16":"S02","7-17":"S02","7-18":"S02-1","7-19":"OFF","7-20":"S01","7-21":"S01","7-22":"S01","7-23":"S01","7-24":"S01-2","7-25":"S01-1","7-26":"OFF","7-27":"S04","7-28":"S04","7-29":"S04","7-30":"S04","7-31":"S04"}}],"shiftCodes":{"OFF":{"masuk":"08:00","keluar":"16:00","istirahat":60},"S01":{"masuk":"08:00","keluar":"16:00","istirahat":60},"S01-1":{"masuk":"08:00","keluar":"13:00","istirahat":0},"S01-2":{"masuk":"08:00","keluar":"16:30","istirahat":90},"S01-3":{"masuk":"08:00","keluar":"17:00","istirahat":60},"S02":{"masuk":"16:00","keluar":"00:00","istirahat":60},"S02-1":{"masuk":"16:00","keluar":"21:00","istirahat":0},"S03":{"masuk":"03:00","keluar":"11:00","istirahat":60},"S03-1":{"masuk":"03:00","keluar":"08:00","istirahat":0},"S03-2":{"masuk":"03:00","keluar":"11:30","istirahat":90},"S04":{"masuk":"00:00","keluar":"08:00","istirahat":60},"S04-1":{"masuk":"00:00","keluar":"05:00","istirahat":0},"S05":{"masuk":"05:00","keluar":"13:00","istirahat":60},"S05-1":{"masuk":"05:00","keluar":"10:00","istirahat":0},"S05-2":{"masuk":"05:00","keluar":"13:30","istirahat":90},"S06":{"masuk":"06:00","keluar":"14:00","istirahat":60},"S06-1":{"masuk":"06:00","keluar":"11:00","istirahat":0},"S06-2":{"masuk":"06:00","keluar":"14:30","istirahat":90},"S07":{"masuk":"07:00","keluar":"15:00","istirahat":60},"S07-1":{"masuk":"07:00","keluar":"12:00","istirahat":0},"S07-2":{"masuk":"07:00","keluar":"15:30","istirahat":90},"S08":{"masuk":"01:00","keluar":"09:00","istirahat":60},"S08-1":{"masuk":"01:00","keluar":"06:00","istirahat":0},"S08-2":{"masuk":"01:30","keluar":"09:30","istirahat":90},"S09":{"masuk":"09:00","keluar":"17:00","istirahat":60},"S09-1":{"masuk":"09:00","keluar":"14:00","istirahat":0},"S09-2":{"masuk":"09:00","keluar":"17:30","istirahat":90},"S10":{"masuk":"10:00","keluar":"18:00","istirahat":60},"S10-1":{"masuk":"10:00","keluar":"15:00","istirahat":0},"S10-2":{"masuk":"10:00","keluar":"18:30","istirahat":90},"S11":{"masuk":"11:00","keluar":"19:00","istirahat":60},"S11-1":{"masuk":"11:00","keluar":"16:00","istirahat":0},"S11-2":{"masuk":"11:00","keluar":"19:30","istirahat":90},"S12":{"masuk":"12:00","keluar":"20:00","istirahat":60},"S12-1":{"masuk":"12:00","keluar":"17:00","istirahat":0},"S12-2":{"masuk":"12:00","keluar":"20:30","istirahat":90},"S13":{"masuk":"13:00","keluar":"21:00","istirahat":60},"S13-1":{"masuk":"13:00","keluar":"18:00","istirahat":0},"S14":{"masuk":"14:00","keluar":"22:00","istirahat":60},"S14-1":{"masuk":"14:00","keluar":"19:00","istirahat":0},"S14-3":{"masuk":"14:30","keluar":"22:30","istirahat":60},"S15":{"masuk":"15:00","keluar":"23:00","istirahat":60},"S15-1":{"masuk":"15:00","keluar":"20:00","istirahat":0},"S16":{"masuk":"02:00","keluar":"10:00","istirahat":60},"S16-1":{"masuk":"02:00","keluar":"07:00","istirahat":0},"S16-2":{"masuk":"02:30","keluar":"10:30","istirahat":60},"S16-3":{"masuk":"02:30","keluar":"07:30","istirahat":0},"S17":{"masuk":"17:00","keluar":"01:00","istirahat":60},"S17-1":{"masuk":"17:00","keluar":"22:00","istirahat":0},"S18":{"masuk":"18:00","keluar":"02:00","istirahat":60},"S18-1":{"masuk":"18:00","keluar":"23:00","istirahat":0},"S19":{"masuk":"19:00","keluar":"03:00","istirahat":60},"S19-1":{"masuk":"19:00","keluar":"00:00","istirahat":0},"S20":{"masuk":"20:00","keluar":"04:00","istirahat":60},"S20-1":{"masuk":"20:00","keluar":"01:00","istirahat":0},"S20-2":{"masuk":"20:30","keluar":"04:30","istirahat":60},"S20-3":{"masuk":"20:30","keluar":"01:30","istirahat":0},"S21":{"masuk":"21:00","keluar":"05:00","istirahat":60},"S21-1":{"masuk":"21:00","keluar":"02:00","istirahat":0},"S22":{"masuk":"22:00","keluar":"06:00","istirahat":60},"S22-1":{"masuk":"22:00","keluar":"03:00","istirahat":0},"S23":{"masuk":"23:00","keluar":"07:00","istirahat":60},"S23-1":{"masuk":"23:00","keluar":"04:00","istirahat":0},"S24":{"masuk":"04:00","keluar":"12:00","istirahat":60},"S24-1":{"masuk":"04:00","keluar":"09:00","istirahat":0},"S24-2":{"masuk":"04:30","keluar":"09:30","istirahat":0},"S24-3":{"masuk":"04:30","keluar":"12:30","istirahat":90},"S25":{"masuk":"16:30","keluar":"00:30","istirahat":60},"S25-1":{"masuk":"16:30","keluar":"21:30","istirahat":0},"S26":{"masuk":"15:30","keluar":"23:30","istirahat":60},"S26-1":{"masuk":"15:30","keluar":"20:30","istirahat":0},"S27":{"masuk":"23:30","keluar":"07:30","istirahat":60},"S27-1":{"masuk":"23:30","keluar":"04:30","istirahat":0},"S29":{"masuk":"07:00","keluar":"19:00","istirahat":120},"S29-1":{"masuk":"19:00","keluar":"07:00","istirahat":120}},"dateMap":[{"col":6,"date":28,"month":6,"day":"SUNDAY"},{"col":7,"date":29,"month":6,"day":"MONDAY"},{"col":8,"date":30,"month":6,"day":"TUESDAY"},{"col":9,"date":1,"month":7,"day":"WEDNESDAY"},{"col":10,"date":2,"month":7,"day":"THURSDAY"},{"col":11,"date":3,"month":7,"day":"FRIDAY"},{"col":12,"date":4,"month":7,"day":"SATURDAY"},{"col":13,"date":5,"month":7,"day":"SUNDAY"},{"col":14,"date":6,"month":7,"day":"MONDAY"},{"col":15,"date":7,"month":7,"day":"TUESDAY"},{"col":16,"date":8,"month":7,"day":"WEDNESDAY"},{"col":17,"date":9,"month":7,"day":"THURSDAY"},{"col":18,"date":10,"month":7,"day":"FRIDAY"},{"col":19,"date":11,"month":7,"day":"SATURDAY"},{"col":20,"date":12,"month":7,"day":"SUNDAY"},{"col":21,"date":13,"month":7,"day":"MONDAY"},{"col":22,"date":14,"month":7,"day":"TUESDAY"},{"col":23,"date":15,"month":7,"day":"WEDNESDAY"},{"col":24,"date":16,"month":7,"day":"THURSDAY"},{"col":25,"date":17,"month":7,"day":"FRIDAY"},{"col":26,"date":18,"month":7,"day":"SATURDAY"},{"col":27,"date":19,"month":7,"day":"SUNDAY"},{"col":28,"date":20,"month":7,"day":"MONDAY"},{"col":29,"date":21,"month":7,"day":"TUESDAY"},{"col":30,"date":22,"month":7,"day":"WEDNESDAY"},{"col":31,"date":23,"month":7,"day":"THURSDAY"},{"col":32,"date":24,"month":7,"day":"FRIDAY"},{"col":33,"date":25,"month":7,"day":"SATURDAY"},{"col":34,"date":26,"month":7,"day":"SUNDAY"},{"col":35,"date":27,"month":7,"day":"MONDAY"},{"col":36,"date":28,"month":7,"day":"TUESDAY"},{"col":37,"date":29,"month":7,"day":"WEDNESDAY"},{"col":38,"date":30,"month":7,"day":"THURSDAY"},{"col":39,"date":31,"month":7,"day":"FRIDAY"}]};
+
+let rosterData = MASTER.employees;
+let shiftCodes = MASTER.shiftCodes;
+let dateMap = MASTER.dateMap;
+
+// Storage: absensiData[dateKey][type] = [{nrp,nama,ket}]
+// overtimeData[dateKey] = [{nrp,nama,category,role,jam,reason,qty}]
+// phlData[dateKey] = {internal:N, external:N}
+let absensiData = {};
+let overtimeData = {};
+let phlData = {};
+
+// ============================
+// UTILS
+// ============================
+function getDateKey(dateStr) {
+  if (!dateStr) return null;
+  const d = new Date(dateStr);
+  return (d.getMonth()+1) + '-' + d.getDate();
+}
+
+function formatDateID(dateStr) {
+  if (!dateStr) return '—';
+  const d = new Date(dateStr);
+  const days = ['Minggu','Senin','Selasa','Rabu','Kamis','Jumat','Sabtu'];
+  const months = ['Jan','Feb','Mar','Apr','Mei','Jun','Jul','Agu','Sep','Okt','Nov','Des'];
+  return days[d.getDay()] + ', ' + d.getDate() + ' ' + months[d.getMonth()] + ' ' + d.getFullYear();
+}
+
+function getShiftInfo(code) {
+  if (!code || code === 'nan' || code === 'OFF') return { masuk:'—', keluar:'—', istirahat:0, isOff:true };
+  const s = shiftCodes[code];
+  if (!s) return { masuk:'?', keluar:'?', istirahat:0, isOff:false };
+  return { ...s, isOff:false };
+}
+
+function getEmpScheduleForDate(emp, dateStr) {
+  if (!dateStr) return null;
+  const d = new Date(dateStr);
+  const key = (d.getMonth()+1) + '-' + d.getDate();
+  return emp.schedule[key] || 'OFF';
+}
+
+function isWorking(code) {
+  return code && code !== 'OFF' && code !== 'nan';
+}
+
+function getCatBadge(cat) {
+  if (!cat) return '';
+  const map = { 'MANAGEMENT':'cat-mgmt', 'TEAM LEADER':'cat-tl', 'STAFF':'cat-staff' };
+  return '<span class="cat-badge '+  (map[cat]||'cat-staff') +'">'+ cat +'</span>';
+}
+
+function getShiftBadge(code) {
+  if (!code || code === 'OFF') return '<span class="shift-badge shift-off">OFF</span>';
+  if (code.endsWith('-1')) return '<span class="shift-badge shift-partial">'+ code +'</span>';
+  const s = shiftCodes[code];
+  if (s && (s.masuk.startsWith('16:') || s.masuk.startsWith('00:') || s.masuk.startsWith('19:') || s.masuk.startsWith('20:') || s.masuk.startsWith('21:') || s.masuk.startsWith('22:') || s.masuk.startsWith('23:'))) {
+    return '<span class="shift-badge shift-night">'+ code +'</span>';
+  }
+  return '<span class="shift-badge shift-on">'+ code +'</span>';
+}
+
+function today() {
+  return new Date().toISOString().slice(0,10);
+}
+
+// ============================
+// INIT
+// ============================
+window.onload = function() {
+  const t = today();
+  document.getElementById('jadwalDate').value = t;
+  document.getElementById('dashDate').value = t;
+  document.getElementById('absDate').value = t;
+  document.getElementById('otDate').value = t;
+  document.getElementById('currentDateBadge').textContent = formatDateID(t);
+  document.getElementById('dbTotalEmp').textContent = rosterData.length;
+  document.getElementById('dbShiftCodes').textContent = Object.keys(shiftCodes).length;
+  loadAbsData();
+  loadOtData();
+  renderJadwal();
+  renderOtMonthly();
+};
+
+// ============================
+// NAV
+// ============================
+function showPage(page) {
+  document.querySelectorAll('.page-section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
+  document.getElementById('page-'+page).classList.add('active');
+  event.target.classList.add('active');
+  if (page === 'dashboard') renderDashboard();
+}
+
+function showInnerTab(tab) {
+  document.querySelectorAll('.inner-section').forEach(s => s.style.display = 'none');
+  document.querySelectorAll('.inner-tab').forEach(t => t.classList.remove('active'));
+  document.getElementById('inner-'+tab).style.display = 'block';
+  event.target.classList.add('active');
+}
+
+// ============================
+// JADWAL PAGE
+// ============================
+function renderJadwal() {
+  const dateStr = document.getElementById('jadwalDate').value;
+  const search = document.getElementById('jadwalSearch').value.toLowerCase();
+  const catFilter = document.getElementById('jadwalFilter').value;
+  const statusFilter = document.getElementById('jadwalStatusFilter').value;
+  document.getElementById('currentDateBadge').textContent = formatDateID(dateStr);
+
+  let filtered = rosterData.filter(emp => {
+    const code = getEmpScheduleForDate(emp, dateStr);
+    const matchSearch = !search || emp.nama.toLowerCase().includes(search) || emp.id.toLowerCase().includes(search);
+    const matchCat = !catFilter || emp.category === catFilter;
+    const matchStatus = !statusFilter || (statusFilter === 'masuk' ? isWorking(code) : !isWorking(code));
+    return matchSearch && matchCat && matchStatus;
+  });
+
+  // Summary bar
+  const total = filtered.length;
+  const masuk = filtered.filter(e => isWorking(getEmpScheduleForDate(e, dateStr))).length;
+  const off = total - masuk;
+  const bar = document.getElementById('jadwalSummaryBar');
+  bar.innerHTML = `
+    <div class="chip">👥 Total: <strong>${total}</strong></div>
+    <div class="chip" style="background:#dcfce7;color:#15803d">✅ Masuk: <strong>${masuk}</strong></div>
+    <div class="chip" style="background:#fee2e2;color:#dc2626">🔴 OFF: <strong>${off}</strong></div>
+  `;
+
+  const tbody = document.getElementById('jadwalTbody');
+  const empty = document.getElementById('jadwalEmpty');
+  if (filtered.length === 0) { tbody.innerHTML = ''; empty.style.display='block'; return; }
+  empty.style.display = 'none';
+
+  tbody.innerHTML = filtered.map((emp, i) => {
+    const code = getEmpScheduleForDate(emp, dateStr);
+    const info = getShiftInfo(code);
+    const isOff = !isWorking(code);
+    return `<tr>
+      <td style="color:var(--gray-500)">${i+1}</td>
+      <td style="font-family:monospace;font-weight:600">${emp.id}</td>
+      <td><strong>${emp.nama}</strong></td>
+      <td>${getCatBadge(emp.category)}</td>
+      <td style="font-size:0.78rem">${emp.role}</td>
+      <td style="font-size:0.78rem">${emp.area}</td>
+      <td>${getShiftBadge(code)}</td>
+      <td>${isOff ? '—' : info.masuk}</td>
+      <td>${isOff ? '—' : info.keluar}</td>
+      <td>${isOff ? '—' : (info.istirahat ? info.istirahat+' mnt' : '—')}</td>
+      <td>${isOff ? '<span style="color:var(--red);font-weight:700">LIBUR</span>' : '<span style="color:var(--green);font-weight:700">MASUK</span>'}</td>
+    </tr>`;
+  }).join('');
+}
+
+// ============================
+// DASHBOARD
+// ============================
+function renderDashboard() {
+  const dateStr = document.getElementById('dashDate').value;
+  if (!dateStr) return;
+  document.getElementById('currentDateBadge').textContent = formatDateID(dateStr);
+  const dateKey = getDateKey(dateStr);
+
+  // Staff stats from roster
+  let totalStaff = rosterData.length;
+  let staffMasuk = rosterData.filter(e => isWorking(getEmpScheduleForDate(e, dateStr))).length;
+  let staffOff = totalStaff - staffMasuk;
+  
+  // Absence data
+  const abs = absensiData[dateKey] || {};
+  const sakitCount = (abs.sakit||[]).length;
+  const cutiCount = (abs.cuti||[]).length;
+  const phantomCount = (abs.phantom||[]).length;
+  const tkCount = (abs.tk||[]).length;
+  const totalAbsGap = sakitCount + cutiCount + phantomCount + tkCount;
+
+  // PHL
+  const phl = phlData[dateKey] || {internal:0, external:0};
+  const phlInternal = parseInt(phl.internal)||0;
+  const phlExternal = parseInt(phl.external)||0;
+  const totalPHL = phlInternal + phlExternal;
+
+  // OT
+  const ots = overtimeData[dateKey] || [];
+  const totalOTJam = ots.reduce((s,o) => s + parseFloat(o.jam||0), 0);
+
+  // Grand total manpower = staff masuk + PHL
+  const grandTotal = staffMasuk + totalPHL;
+
+  // Available (staff masuk - gap from absences that were supposed to be working)
+  const staffScheduledMasuk = staffMasuk;
+  const effectiveAvailable = staffScheduledMasuk - totalAbsGap + totalPHL;
+
+  // Gap percentage = effective available / total staff * 100
+  const gapPct = totalStaff > 0 ? Math.round((effectiveAvailable / totalStaff) * 100) : 0;
+  const isWarning = gapPct < 90;
+
+  const content = document.getElementById('dashboardContent');
+  content.innerHTML = `
+    <div class="alert ${isWarning ? 'alert-danger' : 'alert-success'}" style="margin-bottom:16px">
+      ${isWarning 
+        ? '⚠️ <strong>PERINGATAN!</strong> Persentase kehadiran efektif <strong>'+ gapPct +'%</strong> — Di bawah target minimum 90%!'
+        : '✅ Kehadiran efektif <strong>'+ gapPct +'%</strong> — Dalam batas target (≥90%).'}
+    </div>
+
+    <div class="stats-grid" style="grid-template-columns:repeat(auto-fit,minmax(140px,1fr))">
+      <div class="stat-card blue"><div class="stat-num">${totalStaff}</div><div class="stat-label">Total Staff Roster</div></div>
+      <div class="stat-card green"><div class="stat-num">${staffMasuk}</div><div class="stat-label">Staff Masuk (Jadwal)</div></div>
+      <div class="stat-card yellow"><div class="stat-num">${staffOff}</div><div class="stat-label">Staff OFF (Jadwal)</div></div>
+      <div class="stat-card purple"><div class="stat-num">${totalPHL}</div><div class="stat-label">Total PHL</div></div>
+      <div class="stat-card blue" style="border-color:#0891b2"><div class="stat-num">${grandTotal}</div><div class="stat-label">Total Manpower (Staff+PHL)</div></div>
+    </div>
+
+    <div class="two-col">
+      <div class="card">
+        <div class="card-title"><span class="icon">📉</span> Manpower Gap</div>
+        <div class="stats-grid" style="grid-template-columns:1fr 1fr">
+          <div class="stat-card red"><div class="stat-num">${sakitCount}</div><div class="stat-label">Sakit</div></div>
+          <div class="stat-card yellow"><div class="stat-num">${cutiCount}</div><div class="stat-label">Cuti</div></div>
+          <div class="stat-card purple"><div class="stat-num">${phantomCount}</div><div class="stat-label">Perbantuan</div></div>
+          <div class="stat-card" style="border-color:#475569"><div class="stat-num" style="color:#475569">${tkCount}</div><div class="stat-label">Tanpa Ket.</div></div>
+        </div>
+        <div style="margin-top:8px;padding:10px;background:var(--red-light);border-radius:var(--radius-sm)">
+          <strong style="color:var(--red)">Total Gap: ${totalAbsGap} orang</strong>
+        </div>
+        <div class="progress-wrap" style="margin-top:16px">
+          <div style="font-size:0.8rem;font-weight:600;color:var(--gray-700);margin-bottom:6px">Persentase Kehadiran Efektif</div>
+          <div class="progress-bar"><div class="progress-fill ${gapPct>=90?'good':gapPct>=75?'warn':'danger'}" style="width:${Math.min(gapPct,100)}%"></div></div>
+          <div class="progress-label"><span>Target: 90%</span><span style="font-weight:700;color:${gapPct>=90?'var(--green)':'var(--red)'}">${gapPct}%</span></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title"><span class="icon">🔧</span> PHL & Overtime</div>
+        <div style="display:flex;flex-direction:column;gap:12px">
+          <div style="display:flex;justify-content:space-between;padding:10px;background:var(--blue-light);border-radius:var(--radius-sm)">
+            <span style="font-weight:600">PHL Internal</span>
+            <strong style="color:var(--blue-accent)">${phlInternal} orang</strong>
+          </div>
+          <div style="display:flex;justify-content:space-between;padding:10px;background:var(--green-light);border-radius:var(--radius-sm)">
+            <span style="font-weight:600">PHL Eksternal</span>
+            <strong style="color:var(--green)">${phlExternal} orang</strong>
+          </div>
+          <div style="display:flex;justify-content:space-between;padding:10px;background:var(--yellow-light);border-radius:var(--radius-sm)">
+            <span style="font-weight:600">Karyawan OT</span>
+            <strong style="color:var(--yellow)">${ots.length} orang</strong>
+          </div>
+          <div style="display:flex;justify-content:space-between;padding:10px;background:#ede9fe;border-radius:var(--radius-sm)">
+            <span style="font-weight:600">Total Jam OT</span>
+            <strong style="color:#7c3aed">${totalOTJam.toFixed(1)} jam</strong>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    ${renderAbsSummarySection(dateKey)}
+    ${renderOtSummarySection(dateKey)}
+  `;
+}
+
+function renderAbsSummarySection(dateKey) {
+  const abs = absensiData[dateKey] || {};
+  const types = [
+    {key:'sakit', label:'Sakit', cls:'abs-sakit'},
+    {key:'cuti', label:'Cuti', cls:'abs-cuti'},
+    {key:'phantom', label:'Perbantuan', cls:'abs-phantom'},
+    {key:'tk', label:'Tanpa Keterangan', cls:'abs-tk'},
+  ];
+  const rows = types.flatMap(t => (abs[t.key]||[]).map(a => 
+    `<tr><td>${a.nrp}</td><td><strong>${a.nama}</strong></td><td><span class="absence-type ${t.cls}">${t.label}</span></td><td>${a.ket||'—'}</td></tr>`
+  )).join('');
+  if (!rows) return '';
+  return `<div class="card"><div class="card-title"><span class="icon">📋</span> Detail Absensi Hari Ini</div>
+    <div class="att-table-wrap"><table class="att-table">
+      <thead><tr><th>NRP</th><th>Nama</th><th>Status</th><th>Keterangan</th></tr></thead>
+      <tbody>${rows}</tbody>
+    </table></div></div>`;
+}
+
+function renderOtSummarySection(dateKey) {
+  const ots = overtimeData[dateKey] || [];
+  if (!ots.length) return '';
+  const rows = ots.map(o => 
+    `<tr><td style="font-family:monospace">${o.nrp}</td><td><strong>${o.nama}</strong></td><td>${o.jam} jam</td><td>${o.reason}</td><td>${o.qty||'—'}</td></tr>`
+  ).join('');
+  return `<div class="card"><div class="card-title"><span class="icon">⏰</span> Detail Overtime Hari Ini</div>
+    <div class="att-table-wrap"><table class="att-table">
+      <thead><tr><th>NRP</th><th>Nama</th><th>Jam OT</th><th>Reason</th><th>Qty/Pallet/Armada</th></tr></thead>
+      <tbody>${rows}</tbody>
+    </table></div></div>`;
+}
+
+// ============================
+// ABSENSI
+// ============================
+function loadAbsData() {
+  const dateStr = document.getElementById('absDate').value;
+  const dk = getDateKey(dateStr);
+  if (!absensiData[dk]) absensiData[dk] = {};
+  renderAbsLists(dk);
+  loadPHLInputs(dk);
+}
+
+function renderAbsLists(dk) {
+  ['sakit','cuti','phantom','tk'].forEach(type => {
+    const list = absensiData[dk]?.[type] || [];
+    const el = document.getElementById(type+'List');
+    if (!el) return;
+    const cls = {sakit:'abs-sakit',cuti:'abs-cuti',phantom:'abs-phantom',tk:'abs-tk'}[type];
+    const label = {sakit:'Sakit',cuti:'Cuti',phantom:'Perbantuan',tk:'Tanpa Ket.'}[type];
+    if (!list.length) { el.innerHTML = '<div style="color:var(--gray-500);font-size:0.82rem;padding:8px">Belum ada data</div>'; return; }
+    el.innerHTML = list.map((a,i) => `
+      <div class="absence-item">
+        <div class="abs-info">
+          <div class="abs-name">${a.nama}</div>
+          <div class="abs-nrp">${a.nrp}</div>
+          ${a.ket ? '<div style="font-size:0.72rem;color:var(--gray-500)">'+a.ket+'</div>':'' }
+        </div>
+        <span class="absence-type ${cls}">${label}</span>
+        <button class="btn btn-sm btn-danger" onclick="removeAbsence('${type}','${dk}',${i})">✕</button>
+      </div>
+    `).join('');
+  });
+}
+
+function addAbsence(type) {
+  const dateStr = document.getElementById('absDate').value;
+  const dk = getDateKey(dateStr);
+  const nrp = document.getElementById(type+'Nrp').value.trim();
+  const nama = document.getElementById(type+'Nama').value.trim();
+  const ket = document.getElementById(type+'Ket')?.value?.trim() || '';
+  if (!nrp || !nama) { alert('Pilih karyawan terlebih dahulu!'); return; }
+  if (!absensiData[dk]) absensiData[dk] = {};
+  if (!absensiData[dk][type]) absensiData[dk][type] = [];
+  // Check duplicate
+  if (absensiData[dk][type].find(a => a.nrp === nrp)) { alert('Karyawan sudah ada dalam daftar!'); return; }
+  absensiData[dk][type].push({nrp, nama, ket});
+  // Clear inputs
+  document.getElementById(type+'Nrp').value = '';
+  document.getElementById(type+'Nama').value = '';
+  document.getElementById(type+'Search').value = '';
+  if (document.getElementById(type+'Ket')) document.getElementById(type+'Ket').value = '';
+  renderAbsLists(dk);
+}
+
+function removeAbsence(type, dk, idx) {
+  absensiData[dk][type].splice(idx, 1);
+  renderAbsLists(dk);
+}
+
+// ============================
+// PHL
+// ============================
+function loadPHLInputs(dk) {
+  const phl = phlData[dk] || {internal:0, external:0};
+  document.getElementById('phlInternal').value = phl.internal || 0;
+  document.getElementById('phlExternal').value = phl.external || 0;
+  renderPHLHistory();
+}
+
+function savePHL() {
+  const dateStr = document.getElementById('absDate').value;
+  const dk = getDateKey(dateStr);
+  phlData[dk] = {
+    internal: parseInt(document.getElementById('phlInternal').value)||0,
+    external: parseInt(document.getElementById('phlExternal').value)||0,
+    date: dateStr
+  };
+  const p = phlData[dk];
+  document.getElementById('phlSummaryContent').innerHTML = `
+    <div style="margin-bottom:8px"><strong>Tanggal:</strong> ${formatDateID(dateStr)}</div>
+    <div style="margin-bottom:6px">PHL Internal: <strong>${p.internal} orang</strong></div>
+    <div style="margin-bottom:6px">PHL Eksternal: <strong>${p.external} orang</strong></div>
+    <div style="color:var(--blue-dark);font-weight:700;border-top:1px solid var(--blue-accent);margin-top:8px;padding-top:8px">Total PHL: ${p.internal+p.external} orang</div>
+  `;
+  renderPHLHistory();
+  alert('Data PHL berhasil disimpan!');
+}
+
+function renderPHLHistory() {
+  const el = document.getElementById('phlHistory');
+  const entries = Object.entries(phlData).sort((a,b) => new Date(a[1].date) - new Date(b[1].date));
+  if (!entries.length) { el.innerHTML = '<div style="color:var(--gray-500);font-size:0.82rem;padding:8px">Belum ada data PHL</div>'; return; }
+  el.innerHTML = `<table class="att-table"><thead><tr><th>Tanggal</th><th>PHL Internal</th><th>PHL Eksternal</th><th>Total</th></tr></thead><tbody>
+    ${entries.map(([dk,p]) => `<tr>
+      <td>${formatDateID(p.date)}</td>
+      <td>${p.internal}</td>
+      <td>${p.external}</td>
+      <td><strong>${p.internal+p.external}</strong></td>
+    </tr>`).join('')}
+  </tbody></table>`;
+}
+
+// ============================
+// EMPLOYEE SUGGEST
+// ============================
+function suggestEmp(type) {
+  const searchId = type+'Search';
+  const q = document.getElementById(searchId).value.toLowerCase();
+  // Remove existing dropdown
+  const existingDd = document.getElementById('dd-'+type);
+  if (existingDd) existingDd.remove();
+  if (q.length < 2) return;
+  
+  const matches = rosterData.filter(e => e.nama.toLowerCase().includes(q) || e.id.toLowerCase().includes(q)).slice(0, 8);
+  if (!matches.length) return;
+  
+  const searchEl = document.getElementById(searchId);
+  const dd = document.createElement('div');
+  dd.id = 'dd-'+type;
+  dd.className = 'suggest-dropdown';
+  dd.style.cssText = 'position:absolute;z-index:1000;width:100%;';
+  dd.innerHTML = matches.map(e => `
+    <div class="suggest-item" onclick="selectEmp('${type}','${e.id}','${e.nama.replace(/'/g,"\'")}')">
+      <div class="s-name">${e.nama}</div>
+      <div class="s-nrp">${e.id} &bull; ${e.role} &bull; ${e.category}</div>
+    </div>
+  `).join('');
+  
+  // Insert after the input's parent
+  const parent = searchEl.parentElement;
+  parent.style.position = 'relative';
+  parent.appendChild(dd);
+  
+  // Close on outside click
+  setTimeout(() => {
+    document.addEventListener('click', function closeDD(e) {
+      if (!dd.contains(e.target) && e.target !== searchEl) { dd.remove(); document.removeEventListener('click', closeDD); }
+    });
+  }, 100);
+}
+
+function selectEmp(type, nrp, nama) {
+  document.getElementById(type+'Nrp').value = nrp;
+  document.getElementById(type+'Nama').value = nama;
+  document.getElementById(type+'Search').value = nama;
+  const dd = document.getElementById('dd-'+type);
+  if (dd) dd.remove();
+  // For OT, also fill category/role
+  if (type === 'ot') {
+    const emp = rosterData.find(e => e.id === nrp);
+    if (emp) {
+      window._otEmpSelected = emp;
+    }
+  }
+}
+
+// ============================
+// OVERTIME
+// ============================
+function loadOtData() {
+  renderOTTable();
+  renderOTSummary();
+  renderOtMonthly();
+}
+
+function addOvertime() {
+  const dateStr = document.getElementById('otDate').value;
+  const dk = getDateKey(dateStr);
+  const nrp = document.getElementById('otNrp').value.trim();
+  const nama = document.getElementById('otNama').value.trim();
+  const jam = parseFloat(document.getElementById('otJam').value);
+  const reason = document.getElementById('otReason').value;
+  const qty = document.getElementById('otQty').value.trim();
+
+  if (!nrp || !nama) { alert('Pilih karyawan terlebih dahulu!'); return; }
+  if (!jam || jam <= 0) { alert('Masukkan jam overtime yang valid!'); return; }
+  if (!reason) { alert('Pilih reason overtime!'); return; }
+
+  const emp = rosterData.find(e => e.id === nrp) || {};
+  if (!overtimeData[dk]) overtimeData[dk] = [];
+  overtimeData[dk].push({ nrp, nama, category: emp.category||'', role: emp.role||'', jam, reason, qty, dateStr });
+
+  // Clear
+  ['otNrp','otNama','otSearch','otQty'].forEach(id => document.getElementById(id).value = '');
+  document.getElementById('otJam').value = '';
+  document.getElementById('otReason').value = '';
+
+  renderOTTable();
+  renderOTSummary();
+  renderOtMonthly();
+}
+
+function renderOTTable() {
+  const dateStr = document.getElementById('otDate').value;
+  const dk = getDateKey(dateStr);
+  const list = overtimeData[dk] || [];
+  const tbody = document.getElementById('otTbody');
+  const empty = document.getElementById('otEmpty');
+  document.getElementById('otDateLabel').textContent = formatDateID(dateStr);
+  if (!list.length) { tbody.innerHTML = ''; empty.style.display='block'; return; }
+  empty.style.display = 'none';
+  tbody.innerHTML = list.map((o,i) => `<tr>
+    <td>${i+1}</td>
+    <td style="font-family:monospace">${o.nrp}</td>
+    <td><strong>${o.nama}</strong></td>
+    <td>${getCatBadge(o.category)}</td>
+    <td style="font-size:0.75rem">${o.role}</td>
+    <td><strong style="color:var(--blue-accent)">${o.jam} jam</strong></td>
+    <td>${o.reason}</td>
+    <td>${o.qty||'—'}</td>
+    <td><button class="btn btn-sm btn-danger" onclick="removeOT('${dk}',${i})">✕ Hapus</button></td>
+  </tr>`).join('');
+}
+
+function renderOTSummary() {
+  const dateStr = document.getElementById('otDate').value;
+  const dk = getDateKey(dateStr);
+  const list = overtimeData[dk] || [];
+  const el = document.getElementById('otSummary');
+  if (!list.length) {
+    el.innerHTML = '<div class="empty-state" style="padding:20px"><div class="empty-icon">⏰</div><p>Belum ada data overtime</p></div>';
+    return;
+  }
+  const totalJam = list.reduce((s,o) => s + parseFloat(o.jam||0), 0);
+  const byReason = {};
+  list.forEach(o => { byReason[o.reason] = (byReason[o.reason]||0) + 1; });
+  el.innerHTML = `
+    <div style="display:flex;flex-direction:column;gap:10px">
+      <div style="display:flex;justify-content:space-between;padding:12px;background:var(--blue-light);border-radius:var(--radius-sm)">
+        <span>Total Karyawan OT</span><strong style="color:var(--blue-accent)">${list.length} orang</strong>
+      </div>
+      <div style="display:flex;justify-content:space-between;padding:12px;background:#ede9fe;border-radius:var(--radius-sm)">
+        <span>Total Jam OT</span><strong style="color:#7c3aed">${totalJam.toFixed(1)} jam</strong>
+      </div>
+      <div style="font-size:0.8rem;font-weight:600;color:var(--gray-700);">By Reason:</div>
+      ${Object.entries(byReason).map(([r,c]) => `
+        <div style="display:flex;justify-content:space-between;padding:8px 12px;background:var(--gray-50);border:1px solid var(--gray-200);border-radius:var(--radius-sm)">
+          <span>${r}</span><strong>${c} orang</strong>
+        </div>
+      `).join('')}
+    </div>
+  `;
+}
+
+function removeOT(dk, idx) {
+  if (!confirm('Hapus data overtime ini?')) return;
+  overtimeData[dk].splice(idx, 1);
+  renderOTTable();
+  renderOTSummary();
+  renderOtMonthly();
+}
+
+function renderOtMonthly() {
+  const tbody = document.getElementById('otMonthTbody');
+  const entries = Object.entries(overtimeData).filter(([,list]) => list.length > 0)
+    .sort((a,b) => new Date(a[1][0]?.dateStr) - new Date(b[1][0]?.dateStr));
+  if (!entries.length) { tbody.innerHTML = '<tr><td colspan="4" style="text-align:center;color:var(--gray-500)">Belum ada data OT</td></tr>'; return; }
+  tbody.innerHTML = entries.map(([dk, list]) => {
+    const totalJam = list.reduce((s,o) => s + parseFloat(o.jam||0), 0);
+    const dateLabel = list[0]?.dateStr ? formatDateID(list[0].dateStr) : dk;
+    return `<tr>
+      <td>${dateLabel}</td>
+      <td><strong>${list.length}</strong> orang</td>
+      <td><strong>${totalJam.toFixed(1)}</strong> jam</td>
+      <td><button class="btn btn-sm btn-outline" onclick="jumpToOTDate('${list[0]?.dateStr}')">Lihat Detail</button></td>
+    </tr>`;
+  }).join('');
+}
+
+function jumpToOTDate(dateStr) {
+  document.getElementById('otDate').value = dateStr;
+  loadOtData();
+  showPage('overtime');
+}
+
+// ============================
+// EXPORT
+// ============================
+function exportOvertimeCSV() {
+  const dateStr = document.getElementById('otDate').value;
+  const dk = getDateKey(dateStr);
+  const list = overtimeData[dk] || [];
+  if (!list.length) { alert('Tidak ada data overtime untuk diekspor!'); return; }
+  
+  const headers = ['No','NRP','Nama','Kategori','Role','Tanggal','Jam OT','Reason','Qty/Pallet/Armada'];
+  const rows = list.map((o,i) => [i+1, o.nrp, o.nama, o.category, o.role, o.dateStr, o.jam, o.reason, o.qty||''].map(v => '"'+String(v).replace(/"/g,'""')+'"').join(','));
+  const csv = [headers.join(','), ...rows].join('\n');
+  
+  const blob = new Blob(['\uFEFF' + csv], {type:'text/csv;charset=utf-8'});
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'overtime_' + (dateStr||'all') + '.csv';
+  a.click();
+}
+
+function exportOvertimeExcel() {
+  const dateStr = document.getElementById('otDate').value;
+  const dk = getDateKey(dateStr);
+  const list = overtimeData[dk] || [];
+  if (!list.length) { alert('Tidak ada data overtime untuk diekspor!'); return; }
+  
+  // Simple HTML table → Excel via data URI
+  const tableHtml = `<table>
+    <tr><th>No</th><th>NRP</th><th>Nama</th><th>Kategori</th><th>Role</th><th>Tanggal</th><th>Jam OT</th><th>Reason</th><th>Qty/Pallet/Armada</th></tr>
+    ${list.map((o,i) => `<tr><td>${i+1}</td><td>${o.nrp}</td><td>${o.nama}</td><td>${o.category}</td><td>${o.role}</td><td>${o.dateStr}</td><td>${o.jam}</td><td>${o.reason}</td><td>${o.qty||''}</td></tr>`).join('')}
+  </table>`;
+  
+  const blob = new Blob([`<html><head><meta charset="utf-8"></head><body>${tableHtml}</body></html>`], {type:'application/vnd.ms-excel'});
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'overtime_' + (dateStr||'all') + '.xls';
+  a.click();
+}
+
+// ============================
+// ROSTER UPLOAD
+// ============================
+function handleRosterUpload(event) {
+  const file = event.target.files[0];
+  if (!file) return;
+  const status = document.getElementById('uploadStatus');
+  status.innerHTML = '<div class="alert alert-info">⏳ Memproses file Excel...</div>';
+  
+  // Use SheetJS if available, else show instructions
+  if (typeof XLSX === 'undefined') {
+    // Dynamic load SheetJS
+    const script = document.createElement('script');
+    script.src = 'https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js';
+    script.onload = () => processExcelFile(file);
+    script.onerror = () => { status.innerHTML = '<div class="alert alert-danger">❌ Gagal memuat library. Pastikan ada koneksi internet.</div>'; };
+    document.head.appendChild(script);
+  } else {
+    processExcelFile(file);
+  }
+}
+
+function processExcelFile(file) {
+  const status = document.getElementById('uploadStatus');
+  const reader = new FileReader();
+  reader.onload = function(e) {
+    try {
+      const wb = XLSX.read(e.target.result, {type:'array'});
+      
+      // Read shift codes
+      const kodeSheet = wb.Sheets['Kode Jam Kerja'];
+      if (!kodeSheet) { status.innerHTML = '<div class="alert alert-danger">❌ Sheet "Kode Jam Kerja" tidak ditemukan!</div>'; return; }
+      const kodeRows = XLSX.utils.sheet_to_json(kodeSheet, {header:1, defval:''});
+      const newShiftCodes = {};
+      for (let i=2; i<kodeRows.length; i++) {
+        const row = kodeRows[i];
+        if (row[0] && row[0] !== '') {
+          newShiftCodes[String(row[0]).trim()] = { masuk: String(row[1]||'').trim(), keluar: String(row[2]||'').trim(), istirahat: parseInt(row[3])||0 };
+        }
+      }
+      
+      // Read roster
+      const rosterSheet = wb.Sheets['TEMPLATE ROSTER JULY'];
+      if (!rosterSheet) { status.innerHTML = '<div class="alert alert-danger">❌ Sheet "TEMPLATE ROSTER JULY" tidak ditemukan!</div>'; return; }
+      const rosterRows = XLSX.utils.sheet_to_json(rosterSheet, {header:1, defval:''});
+      
+      const headerRow = rosterRows[0];
+      const dateRow = rosterRows[1];
+      
+      // Build date map from col 6 onwards
+      const newDateMap = [];
+      for (let c=6; c<headerRow.length; c++) {
+        const d = dateRow[c];
+        if (d !== '' && d !== null && d !== undefined) {
+          const dt = parseInt(d);
+          const month = c < 9 ? 6 : 7; // first 3 cols (28,29,30) are June
+          if (!isNaN(dt)) newDateMap.push({col:c, date:dt, month: c<9?6:7, day:headerRow[c]||''});
+        }
+      }
+      
+      // Build employees
+      const newEmployees = [];
+      for (let r=3; r<rosterRows.length; r++) {
+        const row = rosterRows[r];
+        if (!row[0] || row[0] === '') continue;
+        const emp = {
+          id: String(row[0]).trim(),
+          nama: String(row[1]||'').trim(),
+          category: String(row[2]||'').trim(),
+          role: String(row[3]||'').trim(),
+          area: String(row[4]||'').trim(),
+          schedule: {}
+        };
+        for (const cm of newDateMap) {
+          const val = row[cm.col];
+          const key = cm.month + '-' + cm.date;
+          emp.schedule[key] = val !== undefined && val !== '' ? String(val).trim() : 'OFF';
+        }
+        newEmployees.push(emp);
+      }
+      
+      // Update global data
+      rosterData = newEmployees;
+      shiftCodes = newShiftCodes;
+      dateMap = newDateMap;
+      
+      // Update UI
+      document.getElementById('dbTotalEmp').textContent = rosterData.length;
+      document.getElementById('dbShiftCodes').textContent = Object.keys(shiftCodes).length;
+      document.getElementById('dbLastUpdate').textContent = new Date().toLocaleString('id-ID') + ' — ' + file.name;
+      
+      status.innerHTML = `<div class="alert alert-success">✅ Roster berhasil diupdate! <strong>${rosterData.length}</strong> karyawan, <strong>${Object.keys(shiftCodes).length}</strong> kode shift.</div>`;
+      renderJadwal();
+      
+    } catch(err) {
+      status.innerHTML = '<div class="alert alert-danger">❌ Error: ' + err.message + '</div>';
+    }
+  };
+  reader.readAsArrayBuffer(file);
+}
+// ============================
+// ADMIN PASSWORD GATE
+// ============================
+const ADMIN_PASSWORD = 'kacsp5admin'; // ganti sesuai kebutuhan Anda
+
+function checkAdminPass(){
+  const val = document.getElementById('adminGatePass').value;
+  const err = document.getElementById('adminGateError');
+  if(val === ADMIN_PASSWORD){
+    try{ sessionStorage.setItem('admin_unlocked', '1'); }catch(e){}
+    document.getElementById('adminGate').style.display = 'none';
+  }else{
+    err.style.display = 'block';
+  }
+}
+
+(function(){
+  try{
+    if(sessionStorage.getItem('admin_unlocked') === '1'){
+      document.getElementById('adminGate').style.display = 'none';
+    }
+  }catch(e){}
+})();
+</script>
+</body>
+</html>
